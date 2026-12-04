@@ -119,7 +119,9 @@ test_that("PipeOpFDARegister - srvf training args work during prediction", {
   dt = data.table(y = 1:4 + 0, f = tf::tfd(mat, arg = t))
   task = as_task_regr(dt, target = "y")
 
-  args = list(lambda = 0.01, penalty_method = "l2gam", centroid_type = "median", center_warpings = FALSE)
+  # "geodesic" is a valid penalty for both fdasrvf::time_warping() (training)
+  # and fdasrvf::pair_align_functions() (prediction)
+  args = list(lambda = 0.01, penalty_method = "geodesic", centroid_type = "median", center_warpings = FALSE)
   pop = po("fda.register", method = "srvf", args = args)
   suppressMessages(train_pipeop(pop, list(task)))
   new_pred = suppressMessages(predict_pipeop(pop, list(task)))[[1L]]$data()
@@ -130,7 +132,7 @@ test_that("PipeOpFDARegister - srvf training args work during prediction", {
     method = "srvf",
     template = pop$state$templates$f,
     lambda = 0.01,
-    pen = "l2gam",
+    pen = "geodesic",
     store_x = FALSE
   )
   expect_equal(new_pred$f, tf::tf_aligned(reg_direct))
