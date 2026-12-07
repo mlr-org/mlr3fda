@@ -4,6 +4,8 @@
 
 ## mlr3fda 0.8.0
 
+CRAN release: 2026-11-04
+
 - fix: Stricter parameter checks with informative errors in
   `PipeOpFDACor`, `PipeOpFDADerive`, `PipeOpFDAExtract`,
   `PipeOpFDAIntegrate`, `PipeOpFDAInterpol`, `PipeOpFDAScaleRange`,
