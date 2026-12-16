@@ -1,5 +1,7 @@
 # mlr3fda (development version)
 
+* Compatibility with new `Rcatch22` version 1.0.0, which renames ten catch22 features and changes most feature values, so `PipeOpFDACatch22` returns different column names and values with it.
+
 # mlr3fda 0.8.0
 
 * fix: Stricter parameter checks with informative errors in `PipeOpFDACor`, `PipeOpFDADerive`, `PipeOpFDAExtract`, `PipeOpFDAIntegrate`, `PipeOpFDAInterpol`, `PipeOpFDAScaleRange`, `PipeOpFDASmooth`, `PipeOpFDAWavelets`, and `PipeOpFDAZoom`.
