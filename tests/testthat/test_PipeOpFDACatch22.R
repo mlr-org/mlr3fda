@@ -21,7 +21,8 @@ test_that("PipeOpFDACatch22 works", {
   task_catch22 = train_pipeop(pop, list(task))[[1L]]
   new_data = task_catch22$data()
   expect_shape(new_data, dim = c(129L, 50L))
-  expect_subset(c("NIR_DN_Mean", "NIR_DN_Spread_Std"), names(new_data))
+  # Rcatch22 1.0.0 renamed DN_Mean and DN_Spread_Std to DN_mean and DN_Spread_std
+  expect_subset(c("nir_dn_mean", "nir_dn_spread_std"), tolower(names(new_data)))
 
   # irregular data works
   task = tsk("dti")
