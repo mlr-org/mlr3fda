@@ -111,7 +111,7 @@ CRAN release: 2026-03-30
 CRAN release: 2025-10-15
 
 - mlr3fda now depends on R 4.1.0 instead of R 3.1.0 to reflect tf
-  requiring 4.1.0
+  requiring 4.1.0.
 - New PipeOps:
   - `PipeOpFDABsignal`
   - `PipeOpFDARandomEffect`
@@ -126,13 +126,13 @@ CRAN release: 2024-07-22
 - New PipeOps:
   - `PipeOpFDACor`
   - `PipeOpFDAScaleRange`
-- mlr3fda now depends on mlr3pipelines
+- mlr3fda now depends on mlr3pipelines.
 
 ## mlr3fda 0.1.1
 
 CRAN release: 2024-04-09
 
-- Fix CRAN issues
+- Fix CRAN issues.
 
 ## mlr3fda 0.1.0
 
