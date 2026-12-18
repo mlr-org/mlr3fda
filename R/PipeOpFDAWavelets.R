@@ -91,7 +91,8 @@ PipeOpFDAWavelets = R6Class(
 
       setcbindlist(imap(dt, function(x, nm) {
         feats = map_dtr(tf::tf_evaluations(x), function(x) {
-          wt = invoke(wavelets::dwt, X = x, .args = pars)
+          # dwt() rejects integer input
+          wt = invoke(wavelets::dwt, X = as.numeric(x), .args = pars)
           feats = unlist(c(wt@W, wt@V[[wt@level]]), use.names = FALSE)
           as.data.table(t(feats))
         })

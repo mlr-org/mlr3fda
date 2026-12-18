@@ -44,3 +44,13 @@ test_that("PipeOpFDAWavelets works", {
   task_wav = train_pipeop(pop, list(task))[[1L]]
   expect_set_equal(task_wav$feature_names, task$feature_names)
 })
+
+test_that("PipeOpFDAWavelets works with integer values", {
+  skip_if_not_installed("wavelets")
+  values = matrix(as.integer(round(100 * sin(seq_len(64L)))), nrow = 2L)
+  task_int = as_task_regr(data.table(y = c(1, 2), f = tf::tfd(values, arg = 1:32)), target = "y")
+  task_dbl = as_task_regr(data.table(y = c(1, 2), f = tf::tfd(values + 0, arg = 1:32)), target = "y")
+  data_int = train_pipeop(po("fda.wavelets"), list(task_int))[[1L]]$data()
+  data_dbl = train_pipeop(po("fda.wavelets"), list(task_dbl))[[1L]]$data()
+  expect_identical(data_int, data_dbl)
+})
