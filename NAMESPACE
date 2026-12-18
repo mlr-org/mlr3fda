@@ -34,4 +34,8 @@ importFrom(tf,
   tf_approx_nocb,
   tf_approx_spline
 )
-importFrom(utils,bibentry)
+importFrom(utils,
+  bibentry,
+  head,
+  tail
+)
