@@ -75,9 +75,9 @@ PipeOpFPCA = R6Class(
 
       setcbindlist(imap(dt, function(col, nm) {
         fpc = tf::tf_rebase(col, basis_from = self$state$fpc[[nm]], arg = tf::tf_arg(col))
-        # one row of coefficients per curve, the first one belongs to the mean function
-        scores = do.call(rbind, unclass(fpc))[, -1L, drop = FALSE]
-        scores = as.data.table(scores[, seq_len(min(n_components, ncol(scores))), drop = FALSE])
+        # the first coefficient belongs to the mean function
+        scores = map(fpc, \(x) head(x[-1L], n_components))
+        scores = setDT(transpose(scores))
         setnames(scores, sprintf("%s_pc_%i", nm, seq_col(scores)))
       }))
     }
