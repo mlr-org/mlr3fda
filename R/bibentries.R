@@ -4,7 +4,7 @@ bibentries = c(
   ferraty2003curves = bibentry(
     "article",
     title = "Curves discrimination: a nonparametric functional approach",
-    author = "Fr\xc3\xa9d\xc3\xa9ric Ferraty and Philippe Vieu",
+    author = "Fr\u00e9d\u00e9ric Ferraty and Philippe Vieu",
     journal = "Computational Statistics & Data Analysis",
     volume = "44",
     number = "1-2",
