@@ -12,7 +12,7 @@ test_that("PipeOpFDAZoom works", {
   expect_task(task_zoom)
   expect_shape(new_data, dim = c(129L, 4L))
   expect_identical(task_zoom$n_features, task$n_features)
-  expect_named(new_data, names(new_data))
+  expect_named(new_data, c("heatan", "h2o", "NIR", "UVVIS"))
   expect_numeric(tf::tf_arg(new_data$NIR), lower = 50, upper = 100)
   expect_numeric(tf::tf_arg(new_data$UVVIS), lower = 50, upper = 100)
   expect_identical(tf::tf_domain(new_data$NIR), c(50, 100))
@@ -30,7 +30,7 @@ test_that("PipeOpFDAZoom works", {
 test_that("PipeOpFDAZoom works with affect_columns", {
   task = tsk("fuel")
   pop = po("fda.zoom", begin = 50, end = 100, affect_columns = selector_name("NIR"))
-  expect_false("affect_columns" %chin% names(pop$param_set$get_values(tags = "zoom")))
+  expect_disjunct("affect_columns", names(pop$param_set$get_values(tags = "zoom")))
   new_data = train_pipeop(pop, list(task))[[1L]]$data()
   expect_identical(tf::tf_domain(new_data$NIR), c(50, 100))
   expect_identical(tf::tf_domain(new_data$UVVIS), tf::tf_domain(task$data(cols = "UVVIS")$UVVIS))

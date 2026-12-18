@@ -111,18 +111,30 @@ test_that("PipeOpFDAExtract input validation works", {
   # features not a list or character
   expect_error(po("fda.extract", features = 2L), "features: Must be a character vector or a list")
   # wrong features
-  expect_error(po("fda.extract", features = list("mean", "fmean")))
-  expect_error(po("fda.extract", features = c("mean", "fmean")))
+  expect_error(po("fda.extract", features = list("mean", "fmean")), "features: Must be element of set")
+  expect_error(po("fda.extract", features = c("mean", "fmean")), "features: Must be a subset of")
   # duplicate features
-  expect_error(po("fda.extract", features = list("mean", "mean")))
+  expect_error(po("fda.extract", features = list("mean", "mean")), "duplicated")
   # value other than function or string
-  expect_error(po("fda.extract", features = list("mean", 2L)))
+  expect_error(po("fda.extract", features = list("mean", 2L)), "May only contain the following types")
   # wrong params for feature function
-  expect_error(po("fda.extract", features = list(custom = function(arg) mean(arg, na.rm = TRUE))))
-  expect_error(po("fda.extract", features = list(custom = function(value) mean(value, na.rm = TRUE))))
-  expect_error(po("fda.extract", features = list(custom = function(x, y) sum(x, y))))
+  expect_error(
+    po("fda.extract", features = list(custom = function(arg) mean(arg, na.rm = TRUE))),
+    "Must have formal arguments: value"
+  )
+  expect_error(
+    po("fda.extract", features = list(custom = function(value) mean(value, na.rm = TRUE))),
+    "Must have formal arguments: arg"
+  )
+  expect_error(
+    po("fda.extract", features = list(custom = function(x, y) sum(x, y))),
+    "Must have formal arguments: arg,value"
+  )
   # missing name for custom function
-  expect_error(po("fda.extract", features = list(function(arg, value) mean(value, na.rm = TRUE))))
+  expect_error(
+    po("fda.extract", features = list(function(arg, value) mean(value, na.rm = TRUE))),
+    "Must have names"
+  )
   # left greater than right
   pop = po("fda.extract", left = 2, right = 1)
   expect_error(train_pipeop(pop, list(tsk("fuel"))), "'left' must not be greater than 'right'.")

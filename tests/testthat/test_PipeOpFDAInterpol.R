@@ -5,17 +5,17 @@ test_that("PipeOpFDAInterpol - basic properties", {
 })
 
 test_that("PipeOpFDAInterpol input validation works", {
-  expect_error(po("fda.interpol", grid = c("union", "intersect")))
-  expect_error(po("fda.interpol", grid = "unionh"))
+  expect_error(po("fda.interpol", grid = c("union", "intersect")), "grid: Must be either a string or a numeric vector")
+  expect_error(po("fda.interpol", grid = "unionh"), "grid: Must be element of set")
   expect_error(po("fda.interpol", grid = list(1L)), "grid: Must be either a string or a numeric vector")
-  expect_error(po("fda.interpol", grid = logical(1L)))
-  expect_error(po("fda.interpol", grid = factor(1L)))
-  expect_error(po("fda.interpol", grid = numeric(0L)))
+  expect_error(po("fda.interpol", grid = logical(1L)), "grid: Must be either a string or a numeric vector")
+  expect_error(po("fda.interpol", grid = factor(1L)), "grid: Must be either a string or a numeric vector")
+  expect_error(po("fda.interpol", grid = numeric(0L)), "length >= 1")
   expect_error(po("fda.interpol", grid = c(10, 5, 20)), "sorted")
   expect_error(po("fda.interpol", grid = c(5, 5, 20)), "duplicated")
   expect_error(po("fda.interpol", grid = c(5, Inf)), "finite")
-  expect_error(po("fda.interpol", grid = 1:3, method = c("linear", "spline")))
-  expect_error(po("fda.interpol", grid = 1:3, method = "cube"))
+  expect_error(po("fda.interpol", grid = 1:3, method = c("linear", "spline")), "method: Must be element of set")
+  expect_error(po("fda.interpol", grid = 1:3, method = "cube"), "method: Must be element of set")
   task = tsk("fuel")
   pop = po("fda.interpol", grid = 1:3, left = 1, right = 2)
   expect_error(
@@ -72,7 +72,7 @@ test_that("PipeOpFDAInterpol extrapolation works", {
   expect_equal(actual, expected, ignore_attr = TRUE)
   # throw warning if extrapolation is not possible
   pop = po("fda.interpol", grid = 1:5)
-  expect_warning(train_pipeop(pop, list(task)))
+  expect_warning(train_pipeop(pop, list(task)), "Returning irregular")
 })
 
 test_that("PipeOpFDAInterpol works with minmax", {
@@ -275,9 +275,12 @@ test_that("PipeOpFDAInterpol works with union", {
   dt = data.table(y = 1:2, f = f)
   task = as_task_regr(dt, target = "y")
   pop = po("fda.interpol", grid = "union")
-  expect_warning({
-    task_interpol = train_pipeop(pop, list(task))[[1L]]
-  })
+  expect_warning(
+    {
+      task_interpol = train_pipeop(pop, list(task))[[1L]]
+    },
+    "Returning irregular"
+  )
   dt = data.table(
     id = c(rep(1L, 3L), rep(2L, 6L)),
     arg = c(3:5, 1:6),

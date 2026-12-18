@@ -2,12 +2,11 @@ test_that("PipeOpFDACor - basic properties", {
   pop = po("fda.cor")
   expect_pipeop(pop)
   expect_identical(pop$id, "fda.cor")
-  expect_error(po("fda.cor", arg = c(0.5, 0.1)))
-  expect_error(po("fda.cor", arg = 0.5))
+  expect_error(po("fda.cor", arg = c(0.5, 0.1)), "sorted")
+  expect_error(po("fda.cor", arg = 0.5), "length >= 2")
 })
 
 test_that("PipeOpFDACor works", {
-  skip_if_not_installed("withr")
   withr::local_seed(1234L)
   dt = data.table(y = 1:100, x1 = tf::tf_rgp(100L), x2 = tf::tf_rgp(100L), x3 = tf::tf_rgp(100L))
   task = as_task_regr(dt, target = "y")

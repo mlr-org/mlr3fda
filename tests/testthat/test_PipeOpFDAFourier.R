@@ -16,7 +16,7 @@ test_that("PipeOpFDAFourier works", {
   # fuel NIR has 231 points (one-sided = 116), UVVIS has 134 points (one-sided = 68)
   expect_shape(new_data, dim = c(task$nrow, 2L + 116L + 68L))
   expect_match(setdiff(names(new_data), c("heatan", "h2o")), "_fft_phase_[0-9]+$")
-  walk(new_data, expect_numeric)
+  expect_data_table(new_data, types = "numeric")
 
   pop = po("fda.fourier", type = "amplitude")
   task_result = train_pipeop(pop, list(task))[[1L]]
@@ -24,7 +24,7 @@ test_that("PipeOpFDAFourier works", {
   expect_task(task_result)
   expect_shape(new_data, dim = c(task$nrow, 2L + 116L + 68L))
   expect_match(setdiff(names(new_data), c("heatan", "h2o")), "_fft_amplitude_[0-9]+$")
-  walk(new_data, expect_numeric)
+  expect_data_table(new_data, types = "numeric")
 })
 
 test_that("PipeOpFDAFourier amplitude doubling is correct", {

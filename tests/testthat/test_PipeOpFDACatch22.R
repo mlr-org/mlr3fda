@@ -12,7 +12,7 @@ test_that("PipeOpFDACatch22 works", {
   task_catch22 = train_pipeop(pop, list(task))[[1L]]
   new_data = task_catch22$data()
   expect_task(task_catch22)
-  walk(new_data, expect_numeric)
+  expect_data_table(new_data, types = "numeric")
   expect_shape(new_data, dim = c(129L, 46L))
   expect_match(setdiff(names(new_data), c("heatan", "h2o")), "NIR_|UVVIS_")
 

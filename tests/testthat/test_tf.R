@@ -8,16 +8,14 @@ test_that("tf all-NA functional input", {
   # mlr3pipelines::PipeOpPCA on missing values, they may error. NA functions must be
   # imputed or dropped upstream (e.g. na.omit the backing data) before feature extraction.
   dt = data.table(time = 1, value = NA_real_, id = "1")
-  if (packageVersion("tf") <= "0.4.1") {
-    x = tf::tfd(dt, arg = "time", value = "value", id = "id")
-    expect_length(x, 0L)
-  } else {
-    expect_warning({
+  expect_warning(
+    {
       x = tf::tfd(dt, arg = "time", value = "value", id = "id")
-    })
-    expect_length(x, 1L)
-    expect_true(allMissing(x))
-  }
+    },
+    "empty function"
+  )
+  expect_length(x, 1L)
+  expect_true(allMissing(x))
 })
 
 test_that("pofu has no surprises: irreg", {

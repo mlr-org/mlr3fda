@@ -5,7 +5,6 @@ test_that("PipeOpFPCA - basic properties", {
 })
 
 test_that("PipeOpFPCA works", {
-  skip_if_not_installed("withr")
   withr::local_seed(1234L)
   # single col works
   dt = data.table(
@@ -85,7 +84,7 @@ test_that("PipeOpFPCA works", {
 
   # affect_columns works and is not forwarded to tfb_fpc()
   pop = po("fda.fpca", pve = 0.9, affect_columns = selector_name("f"))
-  expect_false("affect_columns" %chin% names(pop$param_set$get_values(tags = "fpc")))
+  expect_disjunct("affect_columns", names(pop$param_set$get_values(tags = "fpc")))
   task_fpc = train_pipeop(pop, list(task))[[1L]]
   expect_set_equal(task_fpc$feature_names, c("f_pc_1", "f_pc_2", "f_pc_3", "g", "h"))
 

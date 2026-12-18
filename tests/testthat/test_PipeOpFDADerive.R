@@ -34,15 +34,15 @@ test_that("PipeOpFDADerive works on irregular data", {
 })
 
 test_that("PipeOpFDADerive validates parameters", {
-  expect_error(po("fda.derive", order = 0L))
-  expect_error(po("fda.derive", order = -1L))
-  expect_error(po("fda.derive", arg = c(10, 10, 20)))
+  expect_error(po("fda.derive", order = 0L), "order")
+  expect_error(po("fda.derive", order = -1L), "order")
+  expect_error(po("fda.derive", arg = c(10, 10, 20)), "duplicated")
 })
 
 test_that("PipeOpFDADerive works with affect_columns", {
   task = tsk("fuel")
   pop = po("fda.derive", order = 2L, affect_columns = selector_name("NIR"))
-  expect_false("affect_columns" %chin% names(pop$param_set$get_values(tags = "derive")))
+  expect_disjunct("affect_columns", names(pop$param_set$get_values(tags = "derive")))
   task_deriv = train_pipeop(pop, list(task))[[1L]]
   expect_task(task_deriv)
   expect_set_equal(task_deriv$feature_names, task$feature_names)

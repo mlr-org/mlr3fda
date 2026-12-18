@@ -13,13 +13,13 @@ test_that("PipeOpFDATsfeatures works", {
   new_data = task_tsfeats$data()
   expect_task(task_tsfeats)
   expect_shape(new_data, dim = c(129L, 34L))
-  expect_named(new_data, names(new_data))
+  expect_match(setdiff(names(new_data), c("heatan", "h2o")), "^(NIR|UVVIS)_")
 
   # single feature works
   pop = po("fda.tsfeats", features = "entropy")
   task_tsfeats = train_pipeop(pop, list(task))[[1L]]
   new_data = task_tsfeats$data()
-  walk(new_data, expect_numeric)
+  expect_data_table(new_data, types = "numeric")
   expect_shape(new_data, dim = c(129L, 4L))
   expect_named(new_data, c("heatan", "h2o", "NIR_entropy", "UVVIS_entropy"))
 
@@ -27,7 +27,7 @@ test_that("PipeOpFDATsfeatures works", {
   pop = po("fda.tsfeats", features = c("frequency", "stl_features"))
   task_tsfeats = train_pipeop(pop, list(task))[[1L]]
   new_data = task_tsfeats$data()
-  walk(new_data, expect_numeric)
+  expect_data_table(new_data, types = "numeric")
   expect_shape(new_data, dim = c(129L, 20L))
   expect_match(setdiff(names(new_data), c("heatan", "h2o")), "NIR_|UVVIS_")
 

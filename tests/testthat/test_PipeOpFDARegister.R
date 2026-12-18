@@ -5,7 +5,6 @@ test_that("PipeOpFDARegister - basic properties", {
 })
 
 test_that("PipeOpFDARegister - affine shift registration works", {
-  skip_if_not_installed("withr")
   withr::local_seed(1L)
 
   t = seq(0, 2 * pi, length.out = 51L)
@@ -16,7 +15,11 @@ test_that("PipeOpFDARegister - affine shift registration works", {
   task = as_task_regr(dt, target = "y")
 
   pop = po("fda.register", method = "affine", args = list(type = "shift"))
-  task_reg = train_pipeop(pop, list(task))[[1L]]
+  # shifting moves curves out of the domain, so the edges are NA
+  warnings = capture_warnings({
+    task_reg = train_pipeop(pop, list(task))[[1L]]
+  })
+  expect_match(warnings, "Returning irregular <tfd>", fixed = TRUE)
   expect_task(task_reg)
   new_data = task_reg$data()
   expect_named(new_data, c("y", "f"))
@@ -29,12 +32,14 @@ test_that("PipeOpFDARegister - affine shift registration works", {
   expect_length(pop$state$templates$f, 1L)
 
   # predict returns same length
-  new_pred = predict_pipeop(pop, list(task))[[1L]]$data()
+  warnings = capture_warnings({
+    new_pred = predict_pipeop(pop, list(task))[[1L]]$data()
+  })
+  expect_match(warnings, "Returning irregular <tfd>", fixed = TRUE)
   expect_length(new_pred$f, length(shifts))
 })
 
 test_that("PipeOpFDARegister - predict uses stored template", {
-  skip_if_not_installed("withr")
   withr::local_seed(42L)
 
   t = seq(0, 1, length.out = 41L)
@@ -51,28 +56,28 @@ test_that("PipeOpFDARegister - predict uses stored template", {
   test_task = as_task_regr(test_dt, target = "y")
 
   pop = po("fda.register", method = "affine", args = list(type = "shift"))
-  train_pipeop(pop, list(train_task))
-  tmpl_before = pop$state$templates$f
+  warnings = capture_warnings({
+    train_pipeop(pop, list(train_task))
+    tmpl_before = pop$state$templates$f
+    pred = predict_pipeop(pop, list(test_task))[[1L]]$data()
+    reg_direct = tf::tf_register(
+      test_f,
+      method = "affine",
+      template = tmpl_before,
+      type = "shift",
+      store_x = FALSE
+    )
+  })
+  expect_match(warnings, "Returning irregular <tfd>", fixed = TRUE)
 
-  predict_pipeop(pop, list(test_task))
   # state unchanged after predict
   expect_equal(pop$state$templates$f, tmpl_before)
 
   # aligning test data via predict_pipeop matches calling tf_register directly with the stored template
-  reg_direct = tf::tf_register(
-    test_f,
-    method = "affine",
-    template = tmpl_before,
-    type = "shift",
-    store_x = FALSE
-  )
-  expected = tf::tf_aligned(reg_direct)
-  pred = predict_pipeop(pop, list(test_task))[[1L]]$data()
-  expect_equal(pred$f, expected)
+  expect_equal(pred$f, tf::tf_aligned(reg_direct))
 })
 
 test_that("PipeOpFDARegister - cc method works", {
-  skip_if_not_installed("withr")
   withr::local_seed(7L)
 
   t = seq(0, 1, length.out = 81L)
@@ -90,7 +95,6 @@ test_that("PipeOpFDARegister - cc method works", {
 
 test_that("PipeOpFDARegister - srvf method works", {
   skip_if_not_installed("fdasrvf")
-  skip_if_not_installed("withr")
   withr::local_seed(3L)
 
   t = seq(0, 1, length.out = 41L)
@@ -111,7 +115,6 @@ test_that("PipeOpFDARegister - srvf method works", {
 
 test_that("PipeOpFDARegister - srvf training args work during prediction", {
   skip_if_not_installed("fdasrvf")
-  skip_if_not_installed("withr")
   withr::local_seed(3L)
 
   t = seq(0, 1, length.out = 41L)
@@ -156,7 +159,10 @@ test_that("PipeOpFDARegister - srvf with template in args aligns the same in tra
 test_that("PipeOpFDARegister - multiple columns and fuel task", {
   task = tsk("fuel")
   pop = po("fda.register", method = "affine", args = list(type = "shift"))
-  task_reg = suppressWarnings(suppressMessages(train_pipeop(pop, list(task))))[[1L]]
+  warnings = capture_warnings({
+    task_reg = suppressMessages(train_pipeop(pop, list(task)))[[1L]]
+  })
+  expect_match(warnings, "Returning irregular <tfd>", fixed = TRUE)
   expect_task(task_reg)
   expect_set_equal(task$feature_names, task_reg$feature_names)
   expect_list(pop$state$templates, len = 2L)

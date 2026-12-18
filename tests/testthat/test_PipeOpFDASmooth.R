@@ -55,7 +55,7 @@ test_that("PipeOpFDASmooth", {
   # verbose parameter is respected
   po_smooth = po("fda.smooth")
   po_smooth$param_set$set_values(verbose = TRUE)
-  expect_snapshot(train_pipeop(po_smooth, list(task1)))
+  expect_message(train_pipeop(po_smooth, list(task1)), "smoother span")
   po_smooth = po("fda.smooth")
   po_smooth$param_set$set_values(verbose = FALSE)
   expect_no_message(train_pipeop(po_smooth, list(task1)))

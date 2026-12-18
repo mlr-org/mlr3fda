@@ -14,8 +14,8 @@ test_that("PipeOpFDAWavelets input validation", {
   expect_snapshot(po("fda.wavelets", filter = "invalid_filter"), error = TRUE, variant = snapshot_variant)
   expect_snapshot(po("fda.wavelets", filter = c(1, 2, 3)), error = TRUE, variant = snapshot_variant)
   expect_snapshot(po("fda.wavelets", filter = list("la8")), error = TRUE, variant = snapshot_variant)
-  expect_error(po("fda.wavelets", filter = numeric(0L)))
-  expect_error(po("fda.wavelets", filter = c(NA, 1)))
+  expect_error(po("fda.wavelets", filter = numeric(0L)), "filter: Must be either a string")
+  expect_error(po("fda.wavelets", filter = c(NA, 1)), "filter: Must be either a string")
   expect_error(po("fda.wavelets", n.levels = 0L), "n.levels")
 })
 
@@ -34,7 +34,7 @@ test_that("PipeOpFDAWavelets works", {
   task_wav = train_pipeop(pop, list(task))[[1L]]
   new_data = task_wav$data()
   expect_task(task_wav)
-  walk(new_data, expect_numeric)
+  expect_data_table(new_data, types = "numeric")
   expect_shape(new_data, dim = c(task$nrow, 726L))
   expect_match(setdiff(names(new_data), c("heatan", "h2o")), "_wav_[0-9]+$")
 
