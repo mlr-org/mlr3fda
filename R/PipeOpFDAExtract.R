@@ -72,7 +72,7 @@ PipeOpFDAExtract = R6Class(
           tags = c("train", "predict", "required"),
           custom_check = crate(function(x) {
             if (test_character(x)) {
-              return(check_subset(x, choices = c("mean", "median", "min", "max", "slope", "var", "sd")))
+              return(check_subset(x, choices = names(extract_features)))
             }
             if (test_list(x)) {
               res = check_list(x, types = c("character", "function"), any.missing = FALSE, unique = TRUE)
@@ -88,7 +88,7 @@ PipeOpFDAExtract = R6Class(
                 res = if (is.function(x[[i]])) {
                   check_function(x[[i]], args = c("arg", "value")) %check&&% check_names(nms[i])
                 } else {
-                  check_choice(x[[i]], choices = c("mean", "median", "min", "max", "slope", "var", "sd"))
+                  check_choice(x[[i]], choices = names(extract_features))
                 }
                 if (!isTRUE(res)) {
                   return(res)
@@ -128,7 +128,7 @@ PipeOpFDAExtract = R6Class(
       }
 
       feature_names = imap_chr(features, \(value, nm) if (is.function(value)) nm else value)
-      feature_names = as.vector(t(outer(cols, feature_names, paste, sep = "_")))
+      feature_names = paste(rep(cols, each = length(feature_names)), feature_names, sep = "_")
 
       if (anyDuplicated(c(task$col_info$id, feature_names))) {
         unique_names = make.unique(c(task$col_info$id, feature_names), sep = "_")
@@ -136,12 +136,7 @@ PipeOpFDAExtract = R6Class(
         lg$debug("Renamed duplicate feature names in PipeOp '%s'.", self$id, feature_names = feature_names)
       }
 
-      features = map(features, function(feature) {
-        if (is.function(feature)) {
-          return(feature)
-        }
-        switch(feature, mean = fmean, median = fmedian, min = fmin, max = fmax, slope = fslope, var = fvar, sd = fsd)
-      })
+      features = map(features, \(feature) if (is.function(feature)) feature else extract_features[[feature]])
       fextractor = make_fextractor(features)
 
       features = map(cols, \(col) fextractor(dt[[col]], left = left, right = right))
@@ -228,13 +223,15 @@ ffind = function(x, left = -Inf, right = Inf) {
   it
 }
 
-fmean = function(arg, value) mean(value, na.rm = TRUE)
-fmin = function(arg, value) min(value, na.rm = TRUE)
-fmax = function(arg, value) max(value, na.rm = TRUE)
-fmedian = function(arg, value) stats::median(value, na.rm = TRUE)
-fslope = function(arg, value) stats::coef(stats::lm(value ~ arg))[[2L]]
-fvar = function(arg, value) stats::var(value, na.rm = TRUE)
-fsd = function(arg, value) stats::sd(value, na.rm = TRUE)
+extract_features = list(
+  mean = function(arg, value) mean(value, na.rm = TRUE),
+  median = function(arg, value) stats::median(value, na.rm = TRUE),
+  min = function(arg, value) min(value, na.rm = TRUE),
+  max = function(arg, value) max(value, na.rm = TRUE),
+  slope = function(arg, value) stats::coef(stats::lm(value ~ arg))[[2L]],
+  var = function(arg, value) stats::var(value, na.rm = TRUE),
+  sd = function(arg, value) stats::sd(value, na.rm = TRUE)
+)
 
 #' @include zzz.R
 register_po("fda.extract", PipeOpFDAExtract)
