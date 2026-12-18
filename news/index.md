@@ -7,6 +7,8 @@
   `PipeOpFDACatch22` returns different column names and values with it.
 - fix: `PipeOpFDAWavelets` no longer errors on functional columns with
   integer values.
+- perf: `PipeOpFDAWavelets` is now almost twice as fast.
+- perf: `PipeOpFPCA` is now faster, especially during prediction.
 
 ## mlr3fda 0.8.0
 
