@@ -85,21 +85,13 @@ PipeOpFDAExtract = R6Class(
                 return(res)
               }
               for (i in seq_along(x)) {
-                if (is.function(x[[i]])) {
-                  res = check_function(x[[i]], args = c("arg", "value"))
-                  if (!isTRUE(res)) {
-                    return(res)
-                  }
-                  res = check_names(nms[i])
-                  if (!isTRUE(res)) {
-                    return(res)
-                  }
+                res = if (is.function(x[[i]])) {
+                  check_function(x[[i]], args = c("arg", "value")) %check&&% check_names(nms[i])
                 } else {
-                  res = check_choice(x[[i]], choices = c("mean", "median", "min", "max", "slope", "var", "sd"))
-                  # nolint next
-                  if (!isTRUE(res)) {
-                    return(res)
-                  }
+                  check_choice(x[[i]], choices = c("mean", "median", "min", "max", "slope", "var", "sd"))
+                }
+                if (!isTRUE(res)) {
+                  return(res)
                 }
               }
               return(TRUE)

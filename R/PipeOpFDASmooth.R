@@ -58,11 +58,7 @@ PipeOpFDASmooth = R6Class(
           init = list(),
           tags = c("train", "predict", "required"),
           custom_check = crate(function(x) {
-            res = check_list(x, names = "unique")
-            if (!isTRUE(res)) {
-              return(res)
-            }
-            check_disjunct(names(x), c("x", "method", "verbose"))
+            check_list(x, names = "unique") %check&&% check_disjunct(names(x), c("x", "method", "verbose"))
           })
         ),
         verbose = p_lgl(init = FALSE, tags = c("train", "predict", "required"))
