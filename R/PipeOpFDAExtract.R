@@ -152,7 +152,7 @@ PipeOpFDAExtract = R6Class(
       })
       fextractor = make_fextractor(features)
 
-      features = map(cols, \(col) invoke(fextractor, x = dt[[col]], left = left, right = right))
+      features = map(cols, \(col) fextractor(dt[[col]], left = left, right = right))
       features = setDT(unlist(features, recursive = FALSE, use.names = FALSE))
       setnames(features, feature_names)
 
