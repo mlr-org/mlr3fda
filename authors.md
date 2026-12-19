@@ -17,7 +17,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/mlr-org/mlr3fda/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/mlr-org/mlr3fda/blob/v0.8.1/DESCRIPTION)
 
 Mücke M, Fischer S (2026). *mlr3fda: Extending 'mlr3' to Functional Data
 Analysis*. R package version 0.8.1, <https://mlr3fda.mlr-org.com>.
