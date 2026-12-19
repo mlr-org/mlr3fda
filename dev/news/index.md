@@ -2,9 +2,15 @@
 
 ## mlr3fda (development version)
 
-- Compatibility with new `Rcatch22` version 1.0.0, which renames ten
+## mlr3fda 0.8.1
+
+- Compatibility with new Rcatch22 version 1.0.0, which renames ten
   catch22 features and changes most feature values, so
   `PipeOpFDACatch22` returns different column names and values with it.
+- fix: `PipeOpFDAWavelets` no longer errors on functional columns with
+  integer values.
+- perf: `PipeOpFDAWavelets` is now almost twice as fast.
+- perf: `PipeOpFPCA` is now faster, especially during prediction.
 
 ## mlr3fda 0.8.0
 
@@ -48,7 +54,7 @@ CRAN release: 2026-08-21
 
 CRAN release: 2026-07-15
 
-- Compatibility with new `tf` version 0.5.0.
+- Compatibility with new tf version 0.5.0.
 
 ## mlr3fda 0.7.0
 
@@ -60,7 +66,7 @@ CRAN release: 2026-07-02
 - fix: `PipeOpFDAZoom` now accepts a one-sided `begin` or `end` instead
   of requiring both.
 - fix: `as.data.table(mlr_pipeops)` no longer errors with
-  `object 'value' not found` when `mlr3fda` is loaded.
+  `object 'value' not found` when mlr3fda is loaded.
 - feat: New `PipeOpFDACatch22` for extracting the catch22 time series
   features from functional columns via
   [`Rcatch22::catch22_all()`](https://rdrr.io/pkg/Rcatch22/man/catch22_all.html).
@@ -72,8 +78,8 @@ CRAN release: 2026-07-02
 
 CRAN release: 2026-06-01
 
-- fix: Add `mlr3fda` to `mlr_reflections$loaded_packages` to fix errors
-  when using `mlr3fda` in parallel.
+- fix: Add mlr3fda to `mlr_reflections$loaded_packages` to fix errors
+  when using mlr3fda in parallel.
 - feat: New `PipeOpFDADepth` for computing the data depth of functional
   columns via
   [`tf::tf_depth()`](https://tidyfun.github.io/tf/reference/tf_depth.html).
@@ -107,7 +113,7 @@ CRAN release: 2026-03-30
 CRAN release: 2025-10-15
 
 - mlr3fda now depends on R 4.1.0 instead of R 3.1.0 to reflect tf
-  requiring 4.1.0
+  requiring 4.1.0.
 - New PipeOps:
   - `PipeOpFDABsignal`
   - `PipeOpFDARandomEffect`
@@ -122,13 +128,13 @@ CRAN release: 2024-07-22
 - New PipeOps:
   - `PipeOpFDACor`
   - `PipeOpFDAScaleRange`
-- mlr3fda now depends on mlr3pipelines
+- mlr3fda now depends on mlr3pipelines.
 
 ## mlr3fda 0.1.1
 
 CRAN release: 2024-04-09
 
-- Fix CRAN issues
+- Fix CRAN issues.
 
 ## mlr3fda 0.1.0
 
