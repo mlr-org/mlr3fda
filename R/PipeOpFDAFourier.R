@@ -61,16 +61,16 @@ PipeOpFDAFourier = R6Class(
         n = nrow(mat)
         n_onesided = n %/% 2L + 1L
         coeff = stats::mvfft(mat)[seq_len(n_onesided), , drop = FALSE] / n
+        mag = Mod(coeff)
         res = switch(
           type,
           amplitude = {
             # double interior positive frequencies (DC and Nyquist have no conjugate pair)
             weights = rep(2, n_onesided)
             weights[c(1L, if (n %% 2L == 0L) n_onesided)] = 1
-            Mod(coeff) * weights
+            mag * weights
           },
           phase = {
-            mag = Mod(coeff)
             phase = Arg(coeff) * 180 / pi
             threshold = rep(apply(mag, 2L, max) * 1e-4, each = n_onesided)
             phase[mag < threshold] = 0
