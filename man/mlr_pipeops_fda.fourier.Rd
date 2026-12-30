@@ -8,11 +8,16 @@
 This \code{PipeOp} extracts Fourier coefficients from functional columns.
 For more details, see \code{\link[stats:fft]{stats::fft()}}, which is called internally.
 Only the one-sided spectrum is returned since the input is real-valued (Oppenheim and Schafer, 2010).
+The functional columns must be observed on the same grid during training and prediction.
 }
 \section{State}{
 
 The \verb{$state} is a named \code{list} with the \verb{$state} elements inherited from
-\code{\link[mlr3pipelines:PipeOpTaskPreproc]{PipeOpTaskPreproc}}.
+\code{\link[mlr3pipelines:PipeOpTaskPreproc]{PipeOpTaskPreproc}}, as well as:
+\itemize{
+\item \code{args} :: named \code{list()}\cr
+The grid of each functional column.
+}
 }
 
 \section{Parameters}{

@@ -54,3 +54,14 @@ test_that("PipeOpFDAWavelets works with integer values", {
   data_dbl = train_pipeop(po("fda.wavelets"), list(task_dbl))[[1L]]$data()
   expect_identical(data_int, data_dbl)
 })
+
+test_that("PipeOpFDAWavelets requires the grid from training", {
+  skip_if_not_installed("wavelets")
+  make_task = function(arg) {
+    as_task_regr(data.table(x = tf::tfd(matrix(1:16, nrow = 2L), arg = arg), y = 1:2), target = "y")
+  }
+  pop = po("fda.wavelets")
+  train_pipeop(pop, list(make_task(1:8)))
+  expect_task(predict_pipeop(pop, list(make_task(1:8)))[[1L]])
+  expect_error(predict_pipeop(pop, list(make_task(2:9))), "Grid of column 'x' does not match")
+})

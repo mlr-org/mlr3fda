@@ -35,3 +35,17 @@ test_that("PipeOpFDABsignal uses argument values", {
   expected = mboost::extract(expected, what = "design")
   expect_equal(unname(as.matrix(new_data)), unname(as.matrix(expected)))
 })
+
+test_that("PipeOpFDABsignal requires the grid range from training", {
+  skip_if_not_installed("FDboost")
+  skip_if_not_installed("mboost")
+
+  make_task = function(arg) {
+    x = tf::tfd(matrix(sin(seq_len(5L * length(arg))), nrow = 5L), arg = arg)
+    as_task_regr(data.table(x = x, y = 1:5), target = "y")
+  }
+  pop = po("fda.bsignal", knots = 3L)
+  train_pipeop(pop, list(make_task(seq(0, 1, length.out = 20L))))
+  expect_task(predict_pipeop(pop, list(make_task(seq(0, 1, length.out = 30L))))[[1L]])
+  expect_error(predict_pipeop(pop, list(make_task(seq(0, 2, length.out = 20L)))), "Grid range of column 'x' does not")
+})

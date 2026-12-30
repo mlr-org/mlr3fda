@@ -5,10 +5,13 @@
 #' @description
 #' Convert regular functional features (e.g. all individuals are observed at the same time-points)
 #' to new columns, one for each input value to the function.
+#' Regular functional columns must be observed on the same grid during training and prediction.
 #'
 #' @section State:
 #' The `$state` is a named `list` with the `$state` elements inherited from
-#' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc].
+#' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc], as well as:
+#' * `args` :: named `list()`\cr
+#'   The grid of each regular functional column.
 #'
 #' @section Parameters:
 #' The parameters are the parameters inherited from [`PipeOpTaskPreprocSimple`][mlr3pipelines::PipeOpTaskPreprocSimple].
@@ -46,6 +49,10 @@ PipeOpFDAFlatten = R6Class(
     }
   ),
   private = list(
+    .get_state_dt = function(dt, levels, target) {
+      list(args = map(dt, \(x) if (tf::is_reg(x)) tf::tf_arg(x)))
+    },
+
     .transform = function(task) {
       cols = self$state$dt_columns
       if (length(cols) == 0L) {
@@ -54,6 +61,9 @@ PipeOpFDAFlatten = R6Class(
       dt = task$data(cols = cols)
 
       dt_flat = setcbindlist(imap(dt, function(x, nm) {
+        if (tf::is_reg(x) && !isTRUE(all.equal(tf::tf_arg(x), self$state$args[[nm]]))) {
+          error_input("Grid of column '%s' does not match its grid during training.", nm)
+        }
         flat = if (tf::is_irreg(x)) suppressWarnings(as.matrix(x)) else as.matrix(x)
         d = as.data.table(flat)
         setnames(d, sprintf("%s_%i", nm, seq_col(flat)))

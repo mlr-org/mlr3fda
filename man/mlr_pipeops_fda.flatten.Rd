@@ -7,11 +7,16 @@
 \description{
 Convert regular functional features (e.g. all individuals are observed at the same time-points)
 to new columns, one for each input value to the function.
+Regular functional columns must be observed on the same grid during training and prediction.
 }
 \section{State}{
 
 The \verb{$state} is a named \code{list} with the \verb{$state} elements inherited from
-\code{\link[mlr3pipelines:PipeOpTaskPreproc]{PipeOpTaskPreproc}}.
+\code{\link[mlr3pipelines:PipeOpTaskPreproc]{PipeOpTaskPreproc}}, as well as:
+\itemize{
+\item \code{args} :: named \code{list()}\cr
+The grid of each regular functional column.
+}
 }
 
 \section{Parameters}{

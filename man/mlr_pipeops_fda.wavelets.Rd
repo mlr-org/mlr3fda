@@ -7,13 +7,18 @@
 \description{
 This \code{PipeOp} extracts discrete wavelet transform coefficients from functional columns.
 For more details, see \code{\link[wavelets:dwt]{wavelets::dwt()}}, which is called internally.
+The functional columns must be observed on the same grid during training and prediction.
 
 To apply this \code{PipeOp} to irregular data, convert it to a regular grid first using \code{\link{PipeOpFDAInterpol}}.
 }
 \section{State}{
 
 The \verb{$state} is a named \code{list} with the \verb{$state} elements inherited from
-\code{\link[mlr3pipelines:PipeOpTaskPreproc]{PipeOpTaskPreproc}}.
+\code{\link[mlr3pipelines:PipeOpTaskPreproc]{PipeOpTaskPreproc}}, as well as:
+\itemize{
+\item \code{args} :: named \code{list()}\cr
+The grid of each functional column.
+}
 }
 
 \section{Parameters}{

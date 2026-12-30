@@ -6,10 +6,13 @@
 #' This `PipeOp` extracts features from functional data using B-spline basis functions.
 #' The extracted features are B-spline coefficients that represent the functional data in the B-spline basis space.
 #' For more details, see [FDboost::bsignal()], which is called internally.
+#' The grid of the functional columns must have the same range during training and prediction.
 #'
 #' @section State:
 #' The `$state` is a named `list` with the `$state` elements inherited from
-#' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc].
+#' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc], as well as:
+#' * `ranges` :: named `list()`\cr
+#'   The range of the grid of each functional column.
 #'
 #' @section Parameters:
 #' The parameters are the parameters inherited from [`PipeOpTaskPreprocSimple`][mlr3pipelines::PipeOpTaskPreprocSimple],
@@ -93,10 +96,17 @@ PipeOpFDABsignal = R6Class(
   ),
 
   private = list(
+    .get_state_dt = function(dt, levels, target) {
+      list(ranges = map(dt, \(x) range(tf::tf_arg(x))))
+    },
+
     .transform_dt = function(dt, levels) {
       pars = self$param_set$get_values(tags = "bsignal")
 
       setcbindlist(imap(dt, function(x, nm) {
+        if (!isTRUE(all.equal(range(tf::tf_arg(x)), self$state$ranges[[nm]]))) {
+          error_input("Grid range of column '%s' does not match its grid range during training.", nm)
+        }
         blrn = invoke(FDboost::bsignal, x = as.matrix(x), s = tf::tf_arg(x), .args = pars)
         bsignal = mboost::extract(object = blrn, what = "design")
         feats = as.data.table(bsignal)

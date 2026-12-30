@@ -5,12 +5,15 @@
 #' @description
 #' This `PipeOp` extracts discrete wavelet transform coefficients from functional columns.
 #' For more details, see [wavelets::dwt()], which is called internally.
+#' The functional columns must be observed on the same grid during training and prediction.
 #'
 #' To apply this `PipeOp` to irregular data, convert it to a regular grid first using [`PipeOpFDAInterpol`].
 #'
 #' @section State:
 #' The `$state` is a named `list` with the `$state` elements inherited from
-#' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc].
+#' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc], as well as:
+#' * `args` :: named `list()`\cr
+#'   The grid of each functional column.
 #'
 #' @section Parameters:
 #' The parameters are the parameters inherited from [`PipeOpTaskPreprocSimple`][mlr3pipelines::PipeOpTaskPreprocSimple],
@@ -86,10 +89,17 @@ PipeOpFDAWavelets = R6Class(
   ),
 
   private = list(
+    .get_state_dt = function(dt, levels, target) {
+      list(args = map(dt, tf::tf_arg))
+    },
+
     .transform_dt = function(dt, levels) {
       pars = self$param_set$get_values(tags = "dwt")
 
       setcbindlist(imap(dt, function(x, nm) {
+        if (!isTRUE(all.equal(tf::tf_arg(x), self$state$args[[nm]]))) {
+          error_input("Grid of column '%s' does not match its grid during training.", nm)
+        }
         feats = map(tf::tf_evaluations(x), function(x) {
           # dwt() rejects integer input
           wt = invoke(wavelets::dwt, X = as.numeric(x), .args = pars)

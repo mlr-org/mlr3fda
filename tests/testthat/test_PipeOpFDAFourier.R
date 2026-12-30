@@ -68,3 +68,13 @@ test_that("PipeOpFDAFourier predict works", {
   task_result = predict_pipeop(pop, list(task))[[1L]]
   expect_task(task_result)
 })
+
+test_that("PipeOpFDAFourier requires the grid from training", {
+  make_task = function(arg) {
+    as_task_regr(data.table(x = tf::tfd(matrix(1:16, nrow = 2L), arg = arg), y = 1:2), target = "y")
+  }
+  pop = po("fda.fourier")
+  train_pipeop(pop, list(make_task(1:8)))
+  expect_task(predict_pipeop(pop, list(make_task(1:8)))[[1L]])
+  expect_error(predict_pipeop(pop, list(make_task(2:9))), "Grid of column 'x' does not match")
+})

@@ -87,3 +87,13 @@ test_that("PipeOpFDAFlatten works with tfr and tfi", {
   expect_set_equal(c("f_1", "f_2", "f_3", "f_4", "f_5", "f_6"), task_flat$feature_names)
   expect_equal(task_flat$data(), expected)
 })
+
+test_that("PipeOpFDAFlatten requires the grid from training", {
+  make_task = function(arg) {
+    as_task_regr(data.table(x = tf::tfd(matrix(1:16, nrow = 2L), arg = arg), y = 1:2), target = "y")
+  }
+  pop = po("fda.flatten")
+  train_pipeop(pop, list(make_task(1:8)))
+  expect_task(predict_pipeop(pop, list(make_task(1:8)))[[1L]])
+  expect_error(predict_pipeop(pop, list(make_task(2:9))), "Grid of column 'x' does not match")
+})

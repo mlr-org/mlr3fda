@@ -6,10 +6,13 @@
 #' This `PipeOp` extracts Fourier coefficients from functional columns.
 #' For more details, see [stats::fft()], which is called internally.
 #' Only the one-sided spectrum is returned since the input is real-valued (Oppenheim and Schafer, 2010).
+#' The functional columns must be observed on the same grid during training and prediction.
 #'
 #' @section State:
 #' The `$state` is a named `list` with the `$state` elements inherited from
-#' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc].
+#' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc], as well as:
+#' * `args` :: named `list()`\cr
+#'   The grid of each functional column.
 #'
 #' @section Parameters:
 #' The parameters are the parameters inherited from [`PipeOpTaskPreprocSimple`][mlr3pipelines::PipeOpTaskPreprocSimple],
@@ -53,10 +56,17 @@ PipeOpFDAFourier = R6Class(
   ),
 
   private = list(
+    .get_state_dt = function(dt, levels, target) {
+      list(args = map(dt, tf::tf_arg))
+    },
+
     .transform_dt = function(dt, levels) {
       type = self$param_set$get_values()$type
 
       setcbindlist(imap(dt, function(x, nm) {
+        if (!isTRUE(all.equal(tf::tf_arg(x), self$state$args[[nm]]))) {
+          error_input("Grid of column '%s' does not match its grid during training.", nm)
+        }
         mat = t(as.matrix(x))
         n = nrow(mat)
         n_onesided = n %/% 2L + 1L
