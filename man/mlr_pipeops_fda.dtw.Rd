@@ -9,7 +9,7 @@ This \code{PipeOp} extracts the dynamic time warping (DTW) distances between eac
 DTW compares two curves after locally stretching and compressing their grids,
 so that curves with a similar shape have a small distance even if their features are shifted (Sakoe and Chiba, 1978).
 
-The reference curves are drawn at random from the training data and are reused during prediction.
+The reference curves are drawn at random from the training data.
 Set a seed (e.g. via \code{\link[=set.seed]{set.seed()}}) before training for reproducible results.
 
 The distance is the square root of the summed squared differences along the optimal warping path.
@@ -41,7 +41,7 @@ If there are fewer curves in the training data, or if set to \code{Inf}, all of 
 Initial value is \code{10}.
 \item \code{window} :: \code{numeric(1)}\cr
 The size of the warping window as a proportion of the number of grid points.
-Grid points are only matched if their positions differ by at most this size, rounded down.
+Grid points are only matched if their positions differ by at most this size, rounded to the nearest integer.
 A value of \code{0} yields the Euclidean distance. Initial value is \code{0.05}.
 }
 }

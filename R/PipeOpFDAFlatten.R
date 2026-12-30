@@ -16,7 +16,6 @@
 #' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc], as well as:
 #' * `args` :: named `list()`\cr
 #'   The grid of each functional column.
-#'   For irregular functional columns, these are all grid points that occur in the training data.
 #'
 #' @section Parameters:
 #' The parameters are the parameters inherited from [`PipeOpTaskPreprocSimple`][mlr3pipelines::PipeOpTaskPreprocSimple].

@@ -10,16 +10,12 @@
 #' while subject id determines the grouping structure. After model estimation, the random effects are extracted and
 #' assigned to the correct id.
 #'
-#' The model is only fitted during training.
-#' The random effects of each curve are the best linear unbiased predictions given this model,
-#' so during prediction they do not depend on the other curves in the data.
-#'
 #' @section State:
 #' The `$state` is a named `list` with the `$state` elements inherited from
 #' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc], as well as:
 #' * `models` :: named `list()`\cr
-#'   The estimates of the mixed model of each functional column, a `list()` with the fixed effects `beta`,
-#'   the covariance matrix `cov` of the random effects, and the residual standard deviation `sigma`.
+#'   For each functional column, a `list()` with the fixed effects `beta`, the covariance matrix `cov` of the
+#'   random effects, and the residual standard deviation `sigma` of the fitted model.
 #'
 #' @section Parameters:
 #' The parameters are the parameters inherited from [`PipeOpTaskPreprocSimple`][mlr3pipelines::PipeOpTaskPreprocSimple].

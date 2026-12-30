@@ -20,7 +20,6 @@ The \verb{$state} is a named \code{list} with the \verb{$state} elements inherit
 \itemize{
 \item \code{args} :: named \code{list()}\cr
 The grid of each functional column.
-For irregular functional columns, these are all grid points that occur in the training data.
 }
 }
 

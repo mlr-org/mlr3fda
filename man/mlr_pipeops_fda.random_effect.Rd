@@ -11,10 +11,6 @@ a random intercept and random slope model, using the \code{\link[lme4:lmer]{lme4
 The target variable is the value of the functional feature which is regressed on the functional feature's argument
 while subject id determines the grouping structure. After model estimation, the random effects are extracted and
 assigned to the correct id.
-
-The model is only fitted during training.
-The random effects of each curve are the best linear unbiased predictions given this model,
-so during prediction they do not depend on the other curves in the data.
 }
 \section{State}{
 
@@ -22,8 +18,8 @@ The \verb{$state} is a named \code{list} with the \verb{$state} elements inherit
 \code{\link[mlr3pipelines:PipeOpTaskPreproc]{PipeOpTaskPreproc}}, as well as:
 \itemize{
 \item \code{models} :: named \code{list()}\cr
-The estimates of the mixed model of each functional column, a \code{list()} with the fixed effects \code{beta},
-the covariance matrix \code{cov} of the random effects, and the residual standard deviation \code{sigma}.
+For each functional column, a \code{list()} with the fixed effects \code{beta}, the covariance matrix \code{cov} of the
+random effects, and the residual standard deviation \code{sigma} of the fitted model.
 }
 }
 
