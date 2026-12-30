@@ -67,11 +67,8 @@ PipeOpFDAIntegrate = R6Class(
       if (!is.null(pars$lower) && !is.null(pars$upper) && pars$lower > pars$upper) {
         error_config("'lower' must not be greater than 'upper'.")
       }
-      setcbindlist(imap(dt, function(x, nm) {
-        integral = invoke(tf::tf_integrate, f = x, .args = pars)
-        integral_dt = as.data.table(integral)
-        setnames(integral_dt, sprintf("%s_integral", nm))
-      }))
+      integrals = setDT(map(dt, \(x) invoke(tf::tf_integrate, f = x, .args = pars)))
+      setnames(integrals, sprintf("%s_integral", names(integrals)))
     }
   )
 )
