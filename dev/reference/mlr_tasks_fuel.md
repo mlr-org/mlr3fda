@@ -41,8 +41,16 @@ with the associated sugar function
 
 ## References
 
+Fuchs K, Scheipl F, Greven S (2015). “Penalized scalar-on-functions
+regression with interaction term.” *Computational Statistics & Data
+Analysis*, **81**, 38–51.
+[doi:10.1016/j.csda.2014.07.001](https://doi.org/10.1016/j.csda.2014.07.001)
+.
+
 Brockhaus S, Scheipl F, Hothorn T, Greven S (2015). “The functional
 linear array model.” *Statistical Modelling*, **15**(3), 279–300.
+[doi:10.1177/1471082X14566913](https://doi.org/10.1177/1471082X14566913)
+.
 
 ## See also
 

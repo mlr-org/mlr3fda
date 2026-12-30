@@ -43,6 +43,8 @@ with the associated sugar function
 Ferraty F, Vieu P (2003). “Curves discrimination: a nonparametric
 functional approach.” *Computational Statistics & Data Analysis*,
 **44**(1-2), 161–173.
+[doi:10.1016/S0167-9473(03)00032-X](https://doi.org/10.1016/S0167-9473%2803%2900032-X)
+.
 
 ## See also
 

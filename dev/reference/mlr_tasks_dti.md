@@ -47,11 +47,10 @@ with the associated sugar function
 Goldsmith J, Bobb J, Crainiceanu CM, Caffo B, Reich D (2011). “Penalized
 functional regression.” *Journal of Computational and Graphical
 Statistics*, **20**(4), 830–851.
+[doi:10.1198/jcgs.2010.10007](https://doi.org/10.1198/jcgs.2010.10007) .
 
-Brain dataset courtesy of Gordon Kindlmann at the Scientific Computing
-and Imaging Institute, University of Utah, and Andrew Alexander, W. M.
-Keck Laboratory for Functional Brain Imaging and Behavior, University of
-Wisconsin-Madison.
+The MRI/DTI data were collected at Johns Hopkins University and the
+Kennedy-Krieger Institute.
 
 ## See also
 
