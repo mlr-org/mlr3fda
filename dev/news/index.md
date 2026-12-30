@@ -20,6 +20,8 @@
   functional columns from the grid points in the training data, instead
   of from those in the prediction data, which resulted in errors or
   misaligned features.
+- fix: `PipeOpFDAFlatten` no longer errors during prediction if all
+  curves of an irregular functional column are missing.
 - fix: `PipeOpFDARandomEffect` now uses the mixed model from training
   during prediction, instead of fitting a new model to the prediction
   data, which made the features depend on the other curves and errored
