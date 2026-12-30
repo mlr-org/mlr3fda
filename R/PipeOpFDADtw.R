@@ -12,7 +12,7 @@
 #'
 #' The distance is the square root of the summed squared differences along the optimal warping path.
 #' The curves are not standardized, so differences in level and scale contribute to the distance.
-#' Missing curves are never used as reference curves and get `NA`.
+#' Curves with missing values are never used as reference curves and get `NA`.
 #'
 #' To apply this `PipeOp` to irregular data, convert it to a regular grid first using [`PipeOpFDAInterpol`].
 #'
@@ -79,7 +79,7 @@ PipeOpFDADtw = R6Class(
     .get_state_dt = function(dt, levels, target) {
       pars = self$param_set$get_values(tags = "train")
       refs = imap(dt, function(x, nm) {
-        candidates = which(!is.na(x))
+        candidates = which(stats::complete.cases(as.matrix(x)))
         if (length(candidates) == 0L) {
           error_input("Column '%s' has no complete curves to use as reference curves.", nm)
         }
@@ -107,7 +107,8 @@ PipeOpFDADtw = R6Class(
 # cost[[j + 1]] holds the cost of the best path to grid point j of ref, for all curves (rows of x) at once
 dtw_distance = function(x, ref, window) {
   n = length(ref)
-  width = floor(window * n)
+  # round first since e.g. 0.29 * 100 is slightly less than 29
+  width = floor(round(window * n, 6L))
   empty = rep(list(Inf), n + 1L)
   cost = replace(empty, 1L, 0)
   for (i in seq_len(n)) {

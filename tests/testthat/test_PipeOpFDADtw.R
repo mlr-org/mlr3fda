@@ -38,6 +38,22 @@ test_that("PipeOpFDADtw handles missing curves", {
 
   task = as_task_regr(data.table(x = x[c(2L, 2L)], y = 1:2), target = "y")
   expect_error(train_pipeop(po("fda.dtw"), list(task)), "Column 'x' has no complete curves")
+
+  # partially missing curves are not used as reference curves
+  x = tf::tfd(rbind(c(4, 1, 2, 3), c(1, -1, 2, 3), c(1, 1, 2, 5)), arg = 1:4)
+  x = suppressWarnings(sqrt(x))
+  task = as_task_regr(data.table(x = x, y = 1:3), target = "y")
+  new_data = train_pipeop(po("fda.dtw"), list(task))[[1L]]$data(cols = sprintf("x_dtw_%i", 1:2))
+  expect_identical(rowSums(is.na(new_data)), c(0, 2, 0))
+})
+
+test_that("PipeOpFDADtw uses the parameters from training during prediction", {
+  withr::local_seed(1L)
+  task = tsk("fuel")
+  pop = po("fda.dtw", n_refs = 2L, window = 0.1)
+  new_data = train_pipeop(pop, list(task))[[1L]]$data()
+  pop$param_set$set_values(n_refs = 3L, window = 0)
+  expect_identical(predict_pipeop(pop, list(task))[[1L]]$data(), new_data)
 })
 
 test_that("PipeOpFDADtw requires the grid from training", {
@@ -55,4 +71,9 @@ test_that("dtw_distance works", {
   expect_equal(dtw_distance(x, ref, 0), sqrt(colSums((t(x) - ref)^2)))
   # a shift by one grid point is warped away, a shift in level is not
   expect_equal(dtw_distance(x, ref, 0.2), c(0, 0, sqrt(5)))
+
+  # a peak shifted by 29 of 100 grid points needs a window of 0.29
+  peak = function(i) replace(numeric(100L), i, 1)
+  expect_identical(dtw_distance(t(peak(59L)), peak(30L), 0.29), 0)
+  expect_gt(dtw_distance(t(peak(59L)), peak(30L), 0.289), 0)
 })

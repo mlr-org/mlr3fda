@@ -14,7 +14,7 @@ Set a seed (e.g. via \code{\link[=set.seed]{set.seed()}}) before training for re
 
 The distance is the square root of the summed squared differences along the optimal warping path.
 The curves are not standardized, so differences in level and scale contribute to the distance.
-Missing curves are never used as reference curves and get \code{NA}.
+Curves with missing values are never used as reference curves and get \code{NA}.
 
 To apply this \code{PipeOp} to irregular data, convert it to a regular grid first using \code{\link{PipeOpFDAInterpol}}.
 }
