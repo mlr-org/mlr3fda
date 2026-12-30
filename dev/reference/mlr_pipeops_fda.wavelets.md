@@ -3,7 +3,8 @@
 This `PipeOp` extracts discrete wavelet transform coefficients from
 functional columns. For more details, see
 [`wavelets::dwt()`](https://rdrr.io/pkg/wavelets/man/dwt.html), which is
-called internally.
+called internally. The functional columns must be observed on the same
+grid during training and prediction.
 
 To apply this `PipeOp` to irregular data, convert it to a regular grid
 first using
@@ -12,7 +13,11 @@ first using
 ## State
 
 The `$state` is a named `list` with the `$state` elements inherited from
-[`PipeOpTaskPreproc`](https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html).
+[`PipeOpTaskPreproc`](https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html),
+as well as:
+
+- `args` :: named [`list()`](https://rdrr.io/r/base/list.html)  
+  The grid of each functional column.
 
 ## Parameters
 

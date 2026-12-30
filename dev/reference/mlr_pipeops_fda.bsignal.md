@@ -5,12 +5,17 @@ basis functions. The extracted features are B-spline coefficients that
 represent the functional data in the B-spline basis space. For more
 details, see
 [`FDboost::bsignal()`](https://rdrr.io/pkg/FDboost/man/bsignal.html),
-which is called internally.
+which is called internally. The grid of the functional columns must have
+the same range during training and prediction.
 
 ## State
 
 The `$state` is a named `list` with the `$state` elements inherited from
-[`PipeOpTaskPreproc`](https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html).
+[`PipeOpTaskPreproc`](https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html),
+as well as:
+
+- `ranges` :: named [`list()`](https://rdrr.io/r/base/list.html)  
+  The range of the grid of each functional column.
 
 ## Parameters
 

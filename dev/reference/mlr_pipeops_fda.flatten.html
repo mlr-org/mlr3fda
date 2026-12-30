@@ -6,8 +6,16 @@
     }
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Flatten Functional Columns — mlr_pipeops_fda.flatten"><meta name="description" content="Convert regular functional features (e.g. all individuals are observed at the same time-points)
-to new columns, one for each input value to the function."><meta property="og:description" content="Convert regular functional features (e.g. all individuals are observed at the same time-points)
-to new columns, one for each input value to the function."><meta property="og:image" content="https://mlr3fda.mlr-org.com/logo.svg"><meta name="robots" content="noindex"></head><body>
+to new columns, one for each input value to the function.
+Regular functional columns must be observed on the same grid during training and prediction.
+For irregular functional columns, one column is created for each grid point that occurs in the training data.
+Grid points at which a curve is not observed yield NA,
+and grid points that only occur in the prediction data are ignored."><meta property="og:description" content="Convert regular functional features (e.g. all individuals are observed at the same time-points)
+to new columns, one for each input value to the function.
+Regular functional columns must be observed on the same grid during training and prediction.
+For irregular functional columns, one column is created for each grid point that occurs in the training data.
+Grid points at which a curve is not observed yield NA,
+and grid points that only occur in the prediction data are ignored."><meta property="og:image" content="https://mlr3fda.mlr-org.com/logo.svg"><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -52,7 +60,11 @@ to new columns, one for each input value to the function."><meta property="og:im
 
     <div class="ref-description section level2">
     <p>Convert regular functional features (e.g. all individuals are observed at the same time-points)
-to new columns, one for each input value to the function.</p>
+to new columns, one for each input value to the function.
+Regular functional columns must be observed on the same grid during training and prediction.</p>
+<p>For irregular functional columns, one column is created for each grid point that occurs in the training data.
+Grid points at which a curve is not observed yield <code>NA</code>,
+and grid points that only occur in the prediction data are ignored.</p>
     </div>
 
 
@@ -61,8 +73,10 @@ to new columns, one for each input value to the function.</p>
 
 
 <p>The <code>$state</code> is a named <code>list</code> with the <code>$state</code> elements inherited from
-<code><a href="https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html" class="external-link">PipeOpTaskPreproc</a></code>.</p>
-    </div>
+<code><a href="https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html" class="external-link">PipeOpTaskPreproc</a></code>, as well as:</p><ul><li><p><code>args</code> :: named <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code><br>
+The grid of each functional column.
+For irregular functional columns, these are all grid points that occur in the training data.</p></li>
+</ul></div>
     <div class="section level2">
     <h2 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a></h2>
 

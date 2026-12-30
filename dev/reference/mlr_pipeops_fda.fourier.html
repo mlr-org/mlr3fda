@@ -7,9 +7,11 @@
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fast Fourier Transform Features — mlr_pipeops_fda.fourier"><meta name="description" content="This PipeOp extracts Fourier coefficients from functional columns.
 For more details, see stats::fft(), which is called internally.
-Only the one-sided spectrum is returned since the input is real-valued (Oppenheim and Schafer, 2010)."><meta property="og:description" content="This PipeOp extracts Fourier coefficients from functional columns.
+Only the one-sided spectrum is returned since the input is real-valued (Oppenheim and Schafer, 2010).
+The functional columns must be observed on the same grid during training and prediction."><meta property="og:description" content="This PipeOp extracts Fourier coefficients from functional columns.
 For more details, see stats::fft(), which is called internally.
-Only the one-sided spectrum is returned since the input is real-valued (Oppenheim and Schafer, 2010)."><meta property="og:image" content="https://mlr3fda.mlr-org.com/logo.svg"><meta name="robots" content="noindex"></head><body>
+Only the one-sided spectrum is returned since the input is real-valued (Oppenheim and Schafer, 2010).
+The functional columns must be observed on the same grid during training and prediction."><meta property="og:image" content="https://mlr3fda.mlr-org.com/logo.svg"><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -55,7 +57,8 @@ Only the one-sided spectrum is returned since the input is real-valued (Oppenhei
     <div class="ref-description section level2">
     <p>This <code>PipeOp</code> extracts Fourier coefficients from functional columns.
 For more details, see <code><a href="https://rdrr.io/r/stats/fft.html" class="external-link">stats::fft()</a></code>, which is called internally.
-Only the one-sided spectrum is returned since the input is real-valued (Oppenheim and Schafer, 2010).</p>
+Only the one-sided spectrum is returned since the input is real-valued (Oppenheim and Schafer, 2010).
+The functional columns must be observed on the same grid during training and prediction.</p>
     </div>
 
 
@@ -64,8 +67,9 @@ Only the one-sided spectrum is returned since the input is real-valued (Oppenhei
 
 
 <p>The <code>$state</code> is a named <code>list</code> with the <code>$state</code> elements inherited from
-<code><a href="https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html" class="external-link">PipeOpTaskPreproc</a></code>.</p>
-    </div>
+<code><a href="https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html" class="external-link">PipeOpTaskPreproc</a></code>, as well as:</p><ul><li><p><code>args</code> :: named <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code><br>
+The grid of each functional column.</p></li>
+</ul></div>
     <div class="section level2">
     <h2 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a></h2>
 

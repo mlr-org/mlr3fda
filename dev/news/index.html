@@ -49,7 +49,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="mlr3fda-development-version">mlr3fda (development version)<a class="anchor" aria-label="anchor" href="#mlr3fda-development-version"></a></h2>
-</div>
+<ul><li>fix: <code>PipeOpFDABsignal</code> now errors if the range of the grid differs between training and prediction, since the features are integrals over this range. Models trained with an earlier version must be retrained.</li>
+<li>fix: <code>PipeOpFDAFlatten</code>, <code>PipeOpFDAFourier</code>, and <code>PipeOpFDAWavelets</code> now error if the grid of a regular functional column differs between training and prediction, instead of silently returning features for a different grid. Models trained with an earlier version must be retrained.</li>
+<li>fix: <code>PipeOpFDAFlatten</code> now creates the columns for irregular functional columns from the grid points in the training data, instead of from those in the prediction data, which resulted in errors or misaligned features.</li>
+<li>feat: New <code>PipeOpFDADtw</code> for extracting dynamic time warping distances between functional columns and a set of reference curves.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.8.1" id="mlr3fda-081">mlr3fda 0.8.1<a class="anchor" aria-label="anchor" href="#mlr3fda-081"></a></h2><p class="text-muted">CRAN release: 2026-12-19</p>
 <ul><li>Compatibility with new Rcatch22 version 1.0.0, which renames ten catch22 features and changes most feature values, so <code>PipeOpFDACatch22</code> returns different column names and values with it.</li>

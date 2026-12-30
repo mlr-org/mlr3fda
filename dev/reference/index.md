@@ -26,6 +26,9 @@
 - [`mlr_pipeops_fda.derive`](https://mlr3fda.mlr-org.com/dev/reference/mlr_pipeops_fda.derive.md)
   [`PipeOpFDADerive`](https://mlr3fda.mlr-org.com/dev/reference/mlr_pipeops_fda.derive.md)
   : Derivatives of Functional Columns
+- [`mlr_pipeops_fda.dtw`](https://mlr3fda.mlr-org.com/dev/reference/mlr_pipeops_fda.dtw.md)
+  [`PipeOpFDADtw`](https://mlr3fda.mlr-org.com/dev/reference/mlr_pipeops_fda.dtw.md)
+  : Dynamic Time Warping Distance Features
 - [`mlr_pipeops_fda.extract`](https://mlr3fda.mlr-org.com/dev/reference/mlr_pipeops_fda.extract.md)
   [`PipeOpFDAExtract`](https://mlr3fda.mlr-org.com/dev/reference/mlr_pipeops_fda.extract.md)
   : Extract Simple Features from Functional Columns

@@ -3,12 +3,18 @@
 This `PipeOp` extracts Fourier coefficients from functional columns. For
 more details, see [`stats::fft()`](https://rdrr.io/r/stats/fft.html),
 which is called internally. Only the one-sided spectrum is returned
-since the input is real-valued (Oppenheim and Schafer, 2010).
+since the input is real-valued (Oppenheim and Schafer, 2010). The
+functional columns must be observed on the same grid during training and
+prediction.
 
 ## State
 
 The `$state` is a named `list` with the `$state` elements inherited from
-[`PipeOpTaskPreproc`](https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html).
+[`PipeOpTaskPreproc`](https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html),
+as well as:
+
+- `args` :: named [`list()`](https://rdrr.io/r/base/list.html)  
+  The grid of each functional column.
 
 ## Parameters
 
