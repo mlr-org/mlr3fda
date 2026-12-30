@@ -49,7 +49,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="mlr3fda-development-version">mlr3fda (development version)<a class="anchor" aria-label="anchor" href="#mlr3fda-development-version"></a></h2>
-<ul><li>fix: <code>PipeOpFDABsignal</code> now errors if the range of the grid differs between training and prediction, since the features are integrals over this range. Models trained with an earlier version must be retrained.</li>
+<ul><li>feat: Regular functional columns in new data are now converted to irregular if the column was irregular during training, e.g. in <code>$predict_newdata()</code>.</li>
+<li>fix: <code>PipeOpFDABsignal</code> now errors if the range of the grid differs between training and prediction, since the features are integrals over this range. Models trained with an earlier version must be retrained.</li>
+<li>fix: <code>PipeOpFDADerive</code>, <code>PipeOpFDAScaleRange</code>, <code>PipeOpFDASmooth</code>, and <code>PipeOpFDAZoom</code> now always return irregular functional columns as irregular, so prediction no longer errors if all curves in the prediction data share the same grid, e.g. for a single curve.</li>
 <li>fix: <code>PipeOpFDAFlatten</code>, <code>PipeOpFDAFourier</code>, and <code>PipeOpFDAWavelets</code> now error if the grid of a regular functional column differs between training and prediction, instead of silently returning features for a different grid. Models trained with an earlier version must be retrained.</li>
 <li>fix: <code>PipeOpFDAFlatten</code> now creates the columns for irregular functional columns from the grid points in the training data, instead of from those in the prediction data, which resulted in errors or misaligned features.</li>
 <li>feat: New <code>PipeOpFDADtw</code> for extracting dynamic time warping distances between functional columns and a set of reference curves.</li>
