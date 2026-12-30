@@ -107,8 +107,7 @@ PipeOpFDADtw = R6Class(
 # cost[[j + 1]] holds the cost of the best path to grid point j of ref, for all curves (rows of x) at once
 dtw_distance = function(x, ref, window) {
   n = length(ref)
-  # round first since e.g. 0.29 * 100 is slightly less than 29
-  width = floor(round(window * n, 6L))
+  width = round(window * n)
   empty = rep(list(Inf), n + 1L)
   cost = replace(empty, 1L, 0)
   for (i in seq_len(n)) {

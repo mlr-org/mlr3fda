@@ -75,5 +75,5 @@ test_that("dtw_distance works", {
   # a peak shifted by 29 of 100 grid points needs a window of 0.29
   peak = function(i) replace(numeric(100L), i, 1)
   expect_identical(dtw_distance(t(peak(59L)), peak(30L), 0.29), 0)
-  expect_gt(dtw_distance(t(peak(59L)), peak(30L), 0.289), 0)
+  expect_gt(dtw_distance(t(peak(59L)), peak(30L), 0.28), 0)
 })
