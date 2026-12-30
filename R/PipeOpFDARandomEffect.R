@@ -50,7 +50,7 @@ PipeOpFDARandomEffect = R6Class(
     .transform_dt = function(dt, levels) {
       setcbindlist(imap(dt, function(x, nm) {
         tab = as.data.frame(x, unnest = TRUE)
-        model = invoke(lme4::lmer, .args = list(formula = value ~ arg + (1 + arg | id), data = tab))
+        model = lme4::lmer(value ~ arg + (1 + arg | id), data = tab)
         feats = lme4::ranef(model)$id
         setDT(feats)
         setnames(feats, sprintf("%s_%s", nm, c("random_intercept", "random_slope")))
