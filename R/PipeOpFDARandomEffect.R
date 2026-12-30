@@ -52,7 +52,8 @@ PipeOpFDARandomEffect = R6Class(
   private = list(
     .get_state_dt = function(dt, levels, target) {
       models = map(dt, function(x) {
-        model = lme4::lmer(value ~ arg + (1 + arg | id), data = as.data.frame(x, unnest = TRUE))
+        tab = as.data.frame(x, unnest = TRUE)
+        model = lme4::lmer(value ~ arg + (1 + arg | id), data = tab)
         list(beta = lme4::fixef(model), cov = lme4::VarCorr(model)$id, sigma = stats::sigma(model))
       })
       list(models = models)
