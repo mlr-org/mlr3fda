@@ -49,3 +49,20 @@ test_that("PipeOpFDARandomEffect uses the model from training during prediction"
     }
   }
 })
+
+test_that("PipeOpFDARandomEffect handles missing curves", {
+  skip_if_not_installed("lme4")
+
+  # regular and irregular data
+  for (task in list(tsk("fuel")$select("NIR"), tsk("dti")$select("cca"))) {
+    dt = task$data()
+    dt[[task$feature_names]][2L] = NA
+    task = as_task_regr(dt, target = task$target_names)
+    pop = po("fda.random_effect")
+    new_data = suppressWarnings(train_pipeop(pop, list(task)))[[1L]]$data()[, 2:3]
+    expect_identical(which(rowSums(is.na(new_data)) > 0), 2L)
+
+    task_pred = predict_pipeop(pop, list(task$clone(deep = TRUE)$filter(2L)))[[1L]]
+    expect_equal(task_pred$data()[, 2:3], new_data[2L])
+  }
+})

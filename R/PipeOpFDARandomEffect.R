@@ -9,6 +9,7 @@
 #' The target variable is the value of the functional feature which is regressed on the functional feature's argument
 #' while subject id determines the grouping structure. After model estimation, the random effects are extracted and
 #' assigned to the correct id.
+#' Missing curves get `NA`.
 #'
 #' @section State:
 #' The `$state` is a named `list` with the `$state` elements inherited from
@@ -68,6 +69,9 @@ PipeOpFDARandomEffect = R6Class(
         }
         # same as lme4::ranef(), but also works for curves that were not used to fit the model
         feats = rbindlist(pmap(list(args, tf::tf_evaluations(x)), function(arg, value) {
+          if (length(value) == 0L) {
+            return(list(NA_real_, NA_real_))
+          }
           z = cbind(1, arg)
           lhs = diag(model$sigma^2, 2L) + model$cov %*% crossprod(z)
           rhs = model$cov %*% crossprod(z, value - z %*% model$beta)

@@ -11,6 +11,7 @@ a random intercept and random slope model, using the \code{\link[lme4:lmer]{lme4
 The target variable is the value of the functional feature which is regressed on the functional feature's argument
 while subject id determines the grouping structure. After model estimation, the random effects are extracted and
 assigned to the correct id.
+Missing curves get \code{NA}.
 }
 \section{State}{
 
