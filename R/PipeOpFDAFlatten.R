@@ -67,16 +67,14 @@ PipeOpFDAFlatten = R6Class(
 
       dt_flat = setcbindlist(imap(dt, function(x, nm) {
         args = self$state$args[[nm]]
+        if (tf::is_reg(x) && !isTRUE(all.equal(tf::tf_arg(x), args))) {
+          error_input("Grid of column '%s' does not match its grid during training.", nm)
+        }
+        flat = suppressWarnings(as.matrix(x))
         if (tf::is_irreg(x)) {
-          flat = suppressWarnings(as.matrix(x))
           flat = flat[, match(args, attr(flat, "arg")), drop = FALSE]
           # the matrix is logical if all curves are missing
           storage.mode(flat) = "double"
-        } else {
-          if (!isTRUE(all.equal(tf::tf_arg(x), args))) {
-            error_input("Grid of column '%s' does not match its grid during training.", nm)
-          }
-          flat = as.matrix(x)
         }
         d = as.data.table(flat)
         setnames(d, sprintf("%s_%i", nm, seq_col(flat)))
