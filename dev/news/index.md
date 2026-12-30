@@ -7,7 +7,7 @@
   `$predict_newdata()`.
 - fix: `PipeOpFDABsignal` now errors if the range of the grid differs
   between training and prediction, since the features are integrals over
-  this range. Models trained with an earlier version must be retrained.
+  this range.
 - fix: `PipeOpFDADerive`, `PipeOpFDAScaleRange`, `PipeOpFDASmooth`, and
   `PipeOpFDAZoom` now always return irregular functional columns as
   irregular, so prediction no longer errors if all curves in the
@@ -15,12 +15,15 @@
 - fix: `PipeOpFDAFlatten`, `PipeOpFDAFourier`, and `PipeOpFDAWavelets`
   now error if the grid of a regular functional column differs between
   training and prediction, instead of silently returning features for a
-  different grid. Models trained with an earlier version must be
-  retrained.
+  different grid.
 - fix: `PipeOpFDAFlatten` now creates the columns for irregular
   functional columns from the grid points in the training data, instead
   of from those in the prediction data, which resulted in errors or
   misaligned features.
+- fix: `PipeOpFDARandomEffect` now uses the mixed model from training
+  during prediction, instead of fitting a new model to the prediction
+  data, which made the features depend on the other curves and errored
+  for a single curve.
 - feat: New `PipeOpFDADtw` for extracting dynamic time warping distances
   between functional columns and a set of reference curves.
 

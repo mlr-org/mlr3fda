@@ -17,8 +17,7 @@ The `$state` is a named `list` with the `$state` elements inherited from
 as well as:
 
 - `args` :: named [`list()`](https://rdrr.io/r/base/list.html)  
-  The grid of each functional column. For irregular functional columns,
-  these are all grid points that occur in the training data.
+  The grid of each functional column.
 
 ## Parameters
 

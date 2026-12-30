@@ -13,7 +13,14 @@ effects are extracted and assigned to the correct id.
 ## State
 
 The `$state` is a named `list` with the `$state` elements inherited from
-[`PipeOpTaskPreproc`](https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html).
+[`PipeOpTaskPreproc`](https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html),
+as well as:
+
+- `models` :: named [`list()`](https://rdrr.io/r/base/list.html)  
+  For each functional column, a
+  [`list()`](https://rdrr.io/r/base/list.html) with the fixed effects
+  `beta`, the covariance matrix `cov` of the random effects, and the
+  residual standard deviation `sigma` of the fitted model.
 
 ## Parameters
 

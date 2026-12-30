@@ -73,8 +73,10 @@ assigned to the correct id.</p>
 
 
 <p>The <code>$state</code> is a named <code>list</code> with the <code>$state</code> elements inherited from
-<code><a href="https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html" class="external-link">PipeOpTaskPreproc</a></code>.</p>
-    </div>
+<code><a href="https://mlr3pipelines.mlr-org.com/reference/PipeOpTaskPreproc.html" class="external-link">PipeOpTaskPreproc</a></code>, as well as:</p><ul><li><p><code>models</code> :: named <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code><br>
+For each functional column, a <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code> with the fixed effects <code>beta</code>, the covariance matrix <code>cov</code> of the
+random effects, and the residual standard deviation <code>sigma</code> of the fitted model.</p></li>
+</ul></div>
     <div class="section level2">
     <h2 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a></h2>
 

@@ -8,7 +8,7 @@
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Dynamic Time Warping Distance Features — mlr_pipeops_fda.dtw"><meta name="description" content="This PipeOp extracts the dynamic time warping (DTW) distances between each curve and a set of reference curves.
 DTW compares two curves after locally stretching and compressing their grids,
 so that curves with a similar shape have a small distance even if their features are shifted (Sakoe and Chiba, 1978).
-The reference curves are drawn at random from the training data and are reused during prediction.
+The reference curves are drawn at random from the training data.
 Set a seed (e.g. via set.seed()) before training for reproducible results.
 The distance is the square root of the summed squared differences along the optimal warping path.
 The curves are not standardized, so differences in level and scale contribute to the distance.
@@ -16,7 +16,7 @@ Curves with missing values are never used as reference curves and get NA.
 To apply this PipeOp to irregular data, convert it to a regular grid first using PipeOpFDAInterpol."><meta property="og:description" content="This PipeOp extracts the dynamic time warping (DTW) distances between each curve and a set of reference curves.
 DTW compares two curves after locally stretching and compressing their grids,
 so that curves with a similar shape have a small distance even if their features are shifted (Sakoe and Chiba, 1978).
-The reference curves are drawn at random from the training data and are reused during prediction.
+The reference curves are drawn at random from the training data.
 Set a seed (e.g. via set.seed()) before training for reproducible results.
 The distance is the square root of the summed squared differences along the optimal warping path.
 The curves are not standardized, so differences in level and scale contribute to the distance.
@@ -68,7 +68,7 @@ To apply this PipeOp to irregular data, convert it to a regular grid first using
     <p>This <code>PipeOp</code> extracts the dynamic time warping (DTW) distances between each curve and a set of reference curves.
 DTW compares two curves after locally stretching and compressing their grids,
 so that curves with a similar shape have a small distance even if their features are shifted (Sakoe and Chiba, 1978).</p>
-<p>The reference curves are drawn at random from the training data and are reused during prediction.
+<p>The reference curves are drawn at random from the training data.
 Set a seed (e.g. via <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code>) before training for reproducible results.</p>
 <p>The distance is the square root of the summed squared differences along the optimal warping path.
 The curves are not standardized, so differences in level and scale contribute to the distance.
@@ -98,7 +98,7 @@ If there are fewer curves in the training data, or if set to <code>Inf</code>, a
 Initial value is <code>10</code>.</p></li>
 <li><p><code>window</code> :: <code>numeric(1)</code><br>
 The size of the warping window as a proportion of the number of grid points.
-Grid points are only matched if their positions differ by at most this size, rounded down.
+Grid points are only matched if their positions differ by at most this size, rounded to the nearest integer.
 A value of <code>0</code> yields the Euclidean distance. Initial value is <code>0.05</code>.</p></li>
 </ul></div>
     <div class="section level2">
