@@ -37,6 +37,7 @@ tsk("phoneme")
 Ferraty F, Vieu P (2003).
 \dQuote{Curves discrimination: a nonparametric functional approach.}
 \emph{Computational Statistics & Data Analysis}, \bold{44}(1-2), 161--173.
+\doi{10.1016/S0167-9473(03)00032-X}.
 }
 \seealso{
 \itemize{

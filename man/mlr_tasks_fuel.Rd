@@ -35,9 +35,15 @@ tsk("fuel")
 }
 
 \references{
+Fuchs K, Scheipl F, Greven S (2015).
+\dQuote{Penalized scalar-on-functions regression with interaction term.}
+\emph{Computational Statistics & Data Analysis}, \bold{81}, 38--51.
+\doi{10.1016/j.csda.2014.07.001}.
+
 Brockhaus S, Scheipl F, Hothorn T, Greven S (2015).
 \dQuote{The functional linear array model.}
 \emph{Statistical Modelling}, \bold{15}(3), 279--300.
+\doi{10.1177/1471082X14566913}.
 }
 \seealso{
 \itemize{

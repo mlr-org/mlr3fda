@@ -10,7 +10,19 @@ bibentries = c(
     number = "1-2",
     pages = "161--173",
     year = "2003",
-    publisher = "Elsevier"
+    publisher = "Elsevier",
+    doi = "10.1016/S0167-9473(03)00032-X"
+  ),
+  fuchs2015penalized = bibentry(
+    "article",
+    title = "Penalized scalar-on-functions regression with interaction term",
+    author = "Karen Fuchs and Fabian Scheipl and Sonja Greven",
+    journal = "Computational Statistics & Data Analysis",
+    volume = "81",
+    pages = "38--51",
+    year = "2015",
+    publisher = "Elsevier",
+    doi = "10.1016/j.csda.2014.07.001"
   ),
   brockhaus2015functional = bibentry(
     "article",
@@ -21,7 +33,8 @@ bibentries = c(
     number = "3",
     pages = "279--300",
     year = "2015",
-    publisher = "SAGE Publications Sage India: New Delhi, India"
+    publisher = "SAGE Publications",
+    doi = "10.1177/1471082X14566913"
   ),
   goldsmith2011penalized = bibentry(
     "article",
@@ -32,7 +45,8 @@ bibentries = c(
     number = "4",
     pages = "830--851",
     year = "2011",
-    publisher = "Taylor & Francis"
+    publisher = "Taylor & Francis",
+    doi = "10.1198/jcgs.2010.10007"
   ),
   oppenheim2010discrete = bibentry(
     "book",

@@ -17,9 +17,7 @@
 #'
 #' @references `r format_bib("goldsmith2011penalized")`
 #'
-#' Brain dataset courtesy of Gordon Kindlmann at the Scientific Computing and Imaging Institute, University of Utah,
-#' and Andrew Alexander, W. M. Keck Laboratory for Functional Brain Imaging and Behavior, University of
-#' Wisconsin-Madison.
+#' The MRI/DTI data were collected at Johns Hopkins University and the Kennedy-Krieger Institute.
 #'
 #' @template seealso_task
 NULL

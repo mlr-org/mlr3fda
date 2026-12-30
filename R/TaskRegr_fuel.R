@@ -13,7 +13,7 @@
 #' @templateVar id fuel
 #' @template task
 #'
-#' @references `r format_bib("brockhaus2015functional")`
+#' @references `r format_bib("fuchs2015penalized", "brockhaus2015functional")`
 #'
 #' @template seealso_task
 NULL
