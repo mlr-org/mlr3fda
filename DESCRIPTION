@@ -57,6 +57,7 @@ Collate:
     'PipeOpFDACor.R'
     'PipeOpFDADepth.R'
     'PipeOpFDADerive.R'
+    'PipeOpFDADtw.R'
     'PipeOpFDAExtract.R'
     'PipeOpFDAFlatten.R'
     'PipeOpFDAFourier.R'

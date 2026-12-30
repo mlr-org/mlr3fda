@@ -1,5 +1,7 @@
 # mlr3fda (development version)
 
+* feat: New `PipeOpFDADtw` for extracting dynamic time warping distances between functional columns and a set of reference curves.
+
 # mlr3fda 0.8.1
 
 * Compatibility with new Rcatch22 version 1.0.0, which renames ten catch22 features and changes most feature values, so `PipeOpFDACatch22` returns different column names and values with it.

@@ -56,6 +56,18 @@ bibentries = c(
     edition = "3rd",
     publisher = "Pearson",
     isbn = "978-0131988422"
+  ),
+  sakoe1978dynamic = bibentry(
+    "article",
+    title = "Dynamic programming algorithm optimization for spoken word recognition",
+    author = "Hiroaki Sakoe and Seibi Chiba",
+    journal = "IEEE Transactions on Acoustics, Speech, and Signal Processing",
+    volume = "26",
+    number = "1",
+    pages = "43--49",
+    year = "1978",
+    publisher = "IEEE",
+    doi = "10.1109/TASSP.1978.1163055"
   )
 )
 # nolint end
