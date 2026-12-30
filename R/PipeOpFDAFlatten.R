@@ -73,8 +73,6 @@ PipeOpFDAFlatten = R6Class(
         flat = suppressWarnings(as.matrix(x))
         if (tf::is_irreg(x)) {
           flat = flat[, match(args, attr(flat, "arg")), drop = FALSE]
-          # the matrix is logical if all curves are missing
-          storage.mode(flat) = "double"
         }
         d = as.data.table(flat)
         setnames(d, sprintf("%s_%i", nm, seq_col(flat)))
