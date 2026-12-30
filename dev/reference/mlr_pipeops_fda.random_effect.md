@@ -8,7 +8,8 @@ model, using the
 target variable is the value of the functional feature which is
 regressed on the functional feature's argument while subject id
 determines the grouping structure. After model estimation, the random
-effects are extracted and assigned to the correct id.
+effects are extracted and assigned to the correct id. Missing curves get
+`NA`.
 
 ## State
 

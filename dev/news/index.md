@@ -24,6 +24,8 @@
   during prediction, instead of fitting a new model to the prediction
   data, which made the features depend on the other curves and errored
   for a single curve.
+- fix: `PipeOpFDARandomEffect` now returns `NA` for missing curves
+  instead of erroring.
 - feat: New `PipeOpFDADtw` for extracting dynamic time warping distances
   between functional columns and a set of reference curves.
 
