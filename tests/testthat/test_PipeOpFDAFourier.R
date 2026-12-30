@@ -77,4 +77,8 @@ test_that("PipeOpFDAFourier requires the grid from training", {
   train_pipeop(pop, list(make_task(1:8)))
   expect_task(predict_pipeop(pop, list(make_task(1:8)))[[1L]])
   expect_error(predict_pipeop(pop, list(make_task(2:9))), "Grid of column 'x' does not match")
+
+  pop = po("fda.fourier")
+  train_pipeop(pop, list(make_task(0:7 * 0.1)))
+  expect_task(predict_pipeop(pop, list(make_task(cumsum(c(0, rep(0.1, 7L))))))[[1L]])
 })
