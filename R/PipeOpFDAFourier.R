@@ -64,13 +64,10 @@ PipeOpFDAFourier = R6Class(
         res = switch(
           type,
           amplitude = {
-            amp = Mod(coeff)
             # double interior positive frequencies (DC and Nyquist have no conjugate pair)
-            double_end = if (n %% 2L == 0L) n_onesided - 1L else n_onesided
-            if (double_end >= 2L) {
-              amp[2L:double_end, ] = amp[2L:double_end, , drop = FALSE] * 2
-            }
-            amp
+            weights = rep(2, n_onesided)
+            weights[c(1L, if (n %% 2L == 0L) n_onesided)] = 1
+            Mod(coeff) * weights
           },
           phase = {
             mag = Mod(coeff)
