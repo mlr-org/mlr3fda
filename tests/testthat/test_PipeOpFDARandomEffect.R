@@ -30,3 +30,22 @@ test_that("PipeOpFDARandomEffect works", {
     c("pasat", "sex", "cca_random_intercept", "cca_random_slope", "rcst_random_intercept", "rcst_random_slope")
   )
 })
+
+test_that("PipeOpFDARandomEffect uses the model from training during prediction", {
+  skip_if_not_installed("lme4")
+
+  # regular and irregular data
+  for (task in list(tsk("fuel")$select("NIR"), tsk("dti")$select("cca"))) {
+    x = task$data(cols = task$feature_names)[[1L]]
+    pop = po("fda.random_effect")
+    new_data = suppressWarnings(train_pipeop(pop, list(task)))[[1L]]$data()[, 2:3]
+    model = suppressWarnings(lme4::lmer(value ~ arg + (1 + arg | id), data = as.data.frame(x, unnest = TRUE)))
+    expect_equal(new_data, as.data.table(lme4::ranef(model)$id), ignore_attr = TRUE)
+
+    # features do not depend on the other curves
+    for (rows in list(1L, 1:5)) {
+      task_pred = predict_pipeop(pop, list(task$clone(deep = TRUE)$filter(rows)))[[1L]]
+      expect_equal(task_pred$data()[, 2:3], new_data[rows])
+    }
+  }
+})
