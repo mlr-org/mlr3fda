@@ -1,6 +1,7 @@
 # mlr3fda (development version)
 
 * fix: `PipeOpFDABsignal` now errors if the range of the grid differs between training and prediction, since the features are integrals over this range. Models trained with an earlier version must be retrained.
+* fix: `PipeOpFDADerive`, `PipeOpFDAScaleRange`, `PipeOpFDASmooth`, and `PipeOpFDAZoom` now always return irregular functional columns as irregular, so prediction no longer errors if all curves in the prediction data share the same grid, e.g. for a single curve.
 * fix: `PipeOpFDAFlatten`, `PipeOpFDAFourier`, and `PipeOpFDAWavelets` now error if the grid of a regular functional column differs between training and prediction, instead of silently returning features for a different grid. Models trained with an earlier version must be retrained.
 * fix: `PipeOpFDAFlatten` now creates the columns for irregular functional columns from the grid points in the training data, instead of from those in the prediction data, which resulted in errors or misaligned features.
 * feat: New `PipeOpFDADtw` for extracting dynamic time warping distances between functional columns and a set of reference curves.

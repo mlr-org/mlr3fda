@@ -43,3 +43,11 @@ test_that("PipeOpFDAZoom input validation works", {
   pop = po("fda.zoom", begin = c(10, 20), end = c(50, 60, 70))
   expect_error(train_pipeop(pop, list(task)), "'begin' and 'end' must have the same length")
 })
+
+test_that("PipeOpFDAZoom works on a single irregular curve during prediction", {
+  task = tsk("dti")
+  pop = po("fda.zoom", begin = 0.1, end = 0.9)
+  new_data = suppressWarnings(train_pipeop(pop, list(task)))[[1L]]$data(rows = 1L)
+  task_pred = suppressWarnings(predict_pipeop(pop, list(task$clone(deep = TRUE)$filter(1L))))[[1L]]
+  expect_equal(task_pred$data(), new_data)
+})

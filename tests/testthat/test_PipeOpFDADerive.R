@@ -47,3 +47,11 @@ test_that("PipeOpFDADerive works with affect_columns", {
   expect_task(task_deriv)
   expect_set_equal(task_deriv$feature_names, task$feature_names)
 })
+
+test_that("PipeOpFDADerive works on a single irregular curve during prediction", {
+  task = tsk("dti")
+  pop = po("fda.derive")
+  new_data = suppressWarnings(train_pipeop(pop, list(task)))[[1L]]$data(rows = 1L)
+  task_pred = suppressWarnings(predict_pipeop(pop, list(task$clone(deep = TRUE)$filter(1L))))[[1L]]
+  expect_equal(task_pred$data(), new_data)
+})

@@ -60,3 +60,11 @@ test_that("PipeOpFDASmooth", {
   po_smooth$param_set$set_values(verbose = FALSE)
   expect_no_message(train_pipeop(po_smooth, list(task1)))
 })
+
+test_that("PipeOpFDASmooth works on a single irregular curve during prediction", {
+  task = tsk("dti")
+  pop = po("fda.smooth")
+  new_data = suppressWarnings(train_pipeop(pop, list(task)))[[1L]]$data(rows = 1L)
+  task_pred = suppressWarnings(predict_pipeop(pop, list(task$clone(deep = TRUE)$filter(1L))))[[1L]]
+  expect_equal(task_pred$data(), new_data)
+})

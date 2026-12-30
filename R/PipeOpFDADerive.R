@@ -62,7 +62,10 @@ PipeOpFDADerive = R6Class(
     .transform_dt = function(dt, levels) {
       pars = self$param_set$get_values(tags = "derive")
       for (j in seq_along(dt)) {
-        set(dt, j = j, value = invoke(tf::tf_derive, f = dt[[j]], .args = pars))
+        x = dt[[j]]
+        new_x = invoke(tf::tf_derive, f = x, .args = pars)
+        # tf returns a regular vector if all curves share the same grid
+        set(dt, j = j, value = if (tf::is_irreg(x)) tf::as.tfd_irreg(new_x) else new_x)
       }
       dt
     }

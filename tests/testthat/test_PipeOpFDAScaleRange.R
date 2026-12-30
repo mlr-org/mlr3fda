@@ -67,3 +67,11 @@ test_that("PipeOpFDAScaleRange errors if lower is not smaller than upper", {
   expect_error(train_pipeop(po("fda.scalerange", lower = 1, upper = 0), list(task)), "'lower' must be smaller")
   expect_error(train_pipeop(po("fda.scalerange", lower = 1, upper = 1), list(task)), "'lower' must be smaller")
 })
+
+test_that("PipeOpFDAScaleRange works on a single irregular curve during prediction", {
+  task = tsk("dti")
+  pop = po("fda.scalerange")
+  new_data = suppressWarnings(train_pipeop(pop, list(task)))[[1L]]$data(rows = 1L)
+  task_pred = suppressWarnings(predict_pipeop(pop, list(task$clone(deep = TRUE)$filter(1L))))[[1L]]
+  expect_equal(task_pred$data(), new_data)
+})

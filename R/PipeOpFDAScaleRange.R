@@ -89,7 +89,8 @@ PipeOpFDAScaleRange = R6Class(
           domain = rescale(trafo$domain),
           .args = list(evaluator = attr(x, "evaluator_name"))
         )
-        set(dt, j = j, value = new_x)
+        # tf returns a regular vector if all curves share the same grid
+        set(dt, j = j, value = if (tf::is_irreg(x)) tf::as.tfd_irreg(new_x) else new_x)
       }
       dt
     }

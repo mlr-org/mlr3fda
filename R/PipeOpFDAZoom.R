@@ -76,7 +76,10 @@ PipeOpFDAZoom = R6Class(
       }
 
       for (j in seq_along(dt)) {
-        set(dt, j = j, value = invoke(tf::tf_zoom, f = dt[[j]], .args = pars))
+        x = dt[[j]]
+        new_x = invoke(tf::tf_zoom, f = x, .args = pars)
+        # tf returns a regular vector if all curves share the same grid
+        set(dt, j = j, value = if (tf::is_irreg(x)) tf::as.tfd_irreg(new_x) else new_x)
       }
       dt
     }
