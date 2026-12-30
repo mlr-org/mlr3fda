@@ -2,6 +2,7 @@
 
 * fix: `PipeOpFDABsignal` now errors if the range of the grid differs between training and prediction, instead of returning features for a different basis.
 * fix: `PipeOpFDAFlatten`, `PipeOpFDAFourier`, and `PipeOpFDAWavelets` now error if the grid of a regular functional column differs between training and prediction, instead of silently returning misaligned features.
+* fix: `PipeOpFDAFlatten` now creates the columns for irregular functional columns from the grid points in the training data, instead of from those in the prediction data, which resulted in errors or misaligned features.
 * feat: New `PipeOpFDADtw` for extracting dynamic time warping distances between functional columns and a set of reference curves.
 
 # mlr3fda 0.8.1

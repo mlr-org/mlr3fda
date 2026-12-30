@@ -7,11 +7,16 @@
 #' to new columns, one for each input value to the function.
 #' Regular functional columns must be observed on the same grid during training and prediction.
 #'
+#' For irregular functional columns, one column is created for each grid point that occurs in the training data.
+#' Grid points at which a curve is not observed yield `NA`,
+#' and grid points that only occur in the prediction data are ignored.
+#'
 #' @section State:
 #' The `$state` is a named `list` with the `$state` elements inherited from
 #' [`PipeOpTaskPreproc`][mlr3pipelines::PipeOpTaskPreproc], as well as:
 #' * `args` :: named `list()`\cr
-#'   The grid of each regular functional column.
+#'   The grid of each functional column.
+#'   For irregular functional columns, these are all grid points that occur in the training data.
 #'
 #' @section Parameters:
 #' The parameters are the parameters inherited from [`PipeOpTaskPreprocSimple`][mlr3pipelines::PipeOpTaskPreprocSimple].
@@ -50,7 +55,7 @@ PipeOpFDAFlatten = R6Class(
   ),
   private = list(
     .get_state_dt = function(dt, levels, target) {
-      list(args = map(dt, \(x) if (tf::is_reg(x)) tf::tf_arg(x)))
+      list(args = map(dt, \(x) sort(unique(unlist(tf::tf_arg(x))))))
     },
 
     .transform = function(task) {
@@ -61,10 +66,18 @@ PipeOpFDAFlatten = R6Class(
       dt = task$data(cols = cols)
 
       dt_flat = setcbindlist(imap(dt, function(x, nm) {
-        if (tf::is_reg(x) && !isTRUE(all.equal(tf::tf_arg(x), self$state$args[[nm]]))) {
-          error_input("Grid of column '%s' does not match its grid during training.", nm)
+        args = self$state$args[[nm]]
+        if (tf::is_irreg(x)) {
+          flat = suppressWarnings(as.matrix(x))
+          flat = flat[, match(args, attr(flat, "arg")), drop = FALSE]
+          # the matrix is logical if all curves are missing
+          storage.mode(flat) = "double"
+        } else {
+          if (!isTRUE(all.equal(tf::tf_arg(x), args))) {
+            error_input("Grid of column '%s' does not match its grid during training.", nm)
+          }
+          flat = as.matrix(x)
         }
-        flat = if (tf::is_irreg(x)) suppressWarnings(as.matrix(x)) else as.matrix(x)
         d = as.data.table(flat)
         setnames(d, sprintf("%s_%i", nm, seq_col(flat)))
       }))

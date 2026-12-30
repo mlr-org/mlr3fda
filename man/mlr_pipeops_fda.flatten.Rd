@@ -8,6 +8,10 @@
 Convert regular functional features (e.g. all individuals are observed at the same time-points)
 to new columns, one for each input value to the function.
 Regular functional columns must be observed on the same grid during training and prediction.
+
+For irregular functional columns, one column is created for each grid point that occurs in the training data.
+Grid points at which a curve is not observed yield \code{NA},
+and grid points that only occur in the prediction data are ignored.
 }
 \section{State}{
 
@@ -15,7 +19,8 @@ The \verb{$state} is a named \code{list} with the \verb{$state} elements inherit
 \code{\link[mlr3pipelines:PipeOpTaskPreproc]{PipeOpTaskPreproc}}, as well as:
 \itemize{
 \item \code{args} :: named \code{list()}\cr
-The grid of each regular functional column.
+The grid of each functional column.
+For irregular functional columns, these are all grid points that occur in the training data.
 }
 }
 

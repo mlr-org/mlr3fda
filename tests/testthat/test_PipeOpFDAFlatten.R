@@ -97,3 +97,26 @@ test_that("PipeOpFDAFlatten requires the grid from training", {
   expect_task(predict_pipeop(pop, list(make_task(1:8)))[[1L]])
   expect_error(predict_pipeop(pop, list(make_task(2:9))), "Grid of column 'x' does not match")
 })
+
+test_that("PipeOpFDAFlatten uses the training grid for irregular columns", {
+  make_task = function(args) {
+    x = tf::as.tfd_irreg(tf::tfd(map(args, \(arg) arg * 10), arg = args, domain = c(0, 10)))
+    as_task_regr(data.table(x = x, y = seq_along(args)), target = "y")
+  }
+  pop = po("fda.flatten")
+  train_pipeop(pop, list(make_task(list(c(1, 2, 3), c(1, 3)))))
+  predict_data = function(args) predict_pipeop(pop, list(make_task(args)))[[1L]]$data(cols = c("x_1", "x_2", "x_3"))
+
+  expect_equal(predict_data(list(c(1, 3))), data.table(x_1 = 10, x_2 = NA_real_, x_3 = 30))
+  # grid points that are not in the training data are ignored
+  expect_equal(predict_data(list(c(2, 4), c(1, 5))), data.table(x_1 = c(NA, 10), x_2 = c(20, NA), x_3 = NA_real_))
+  expect_equal(predict_data(list(c(5, 6, 7))), data.table(x_1 = NA_real_, x_2 = NA_real_, x_3 = NA_real_))
+
+  # only missing curves
+  task = make_task(list(c(1, 2, 3), c(1, 3)))
+  dt = task$data()
+  dt$x[2L] = NA
+  task = as_task_regr(dt, target = "y")$filter(2L)
+  new_data = predict_pipeop(pop, list(task))[[1L]]$data(cols = c("x_1", "x_2", "x_3"))
+  expect_equal(new_data, data.table(x_1 = NA_real_, x_2 = NA_real_, x_3 = NA_real_))
+})
